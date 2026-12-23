@@ -2,6 +2,12 @@
 
 An Astro static-site preview for a custom keychain and metal-gift **service provider** (not positioned as a factory).
 
+Live preview: <https://nbfangli-cmyk.github.io/keychain-preview/>
+
+GitHub repo: <https://github.com/nbfangli-cmyk/keychain-preview>
+
+The preview is intentionally `noindex, nofollow`; the form is a UI-only preview and does not transmit data.
+
 ## Run locally
 
 ```powershell
