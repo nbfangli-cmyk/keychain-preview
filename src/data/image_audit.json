@@ -1,0 +1,62 @@
+{
+  "method": "RapidOCR on all 100 site main images, followed by visual review of every OCR-flagged image",
+  "scanned_images": 100,
+  "flagged_images": 13,
+  "excluded_images": 8,
+  "false_positive_flags": 5,
+  "excluded": [
+    {
+      "offer_id": "1070824229352",
+      "file": "main_05.webp",
+      "reason": "OCR: 豆包AI生成 — AI-generation watermark"
+    },
+    {
+      "offer_id": "730128703369",
+      "file": "main_04.webp",
+      "reason": "Chinese dimension callouts: 总长度：105mm / 可定制 / 重量：23g"
+    },
+    {
+      "offer_id": "733732746572",
+      "file": "main_05.webp",
+      "reason": "Chinese label cards: 定制 / 任何 / 图案 / 文字 / LOGO"
+    },
+    {
+      "offer_id": "739361254518",
+      "file": "main_04.webp",
+      "reason": "Chinese measurement labels: 内径：2.2cm / 重量：约6.2g / 黑色"
+    },
+    {
+      "offer_id": "743404913487",
+      "file": "main_01.webp",
+      "reason": "Chinese measurement labels: 重量：约9g / 约：36MM"
+    },
+    {
+      "offer_id": "779328885780",
+      "file": "main_05.webp",
+      "reason": "Faint Chinese company watermark: 限公司"
+    },
+    {
+      "offer_id": "782051449936",
+      "file": "main_03.webp",
+      "reason": "Chinese label cards: 定制 / 任何 / 图案 / 文字 / LOGO"
+    },
+    {
+      "offer_id": "782051449936",
+      "file": "main_05.webp",
+      "reason": "Chinese label cards: 多种颜色 / 任意图案 / 来图定制 / 文字LOGO"
+    }
+  ],
+  "false_positive_flags_kept": [
+    {
+      "offer_id": "782315640713",
+      "files": ["main_01.webp", "main_02.webp", "main_03.webp", "main_04.webp"],
+      "reason": "OCR read parts of the music waveform as CJK-like shapes; visual review shows no Chinese text"
+    },
+    {
+      "offer_id": "878328467883",
+      "file": "main_02.webp",
+      "reason": "OCR read a cross/star motif as 十; visual review shows no Chinese text"
+    }
+  ],
+  "decision": "Exclude images containing Chinese instead of editing the supplier photos. First remaining clean image becomes the cover; original supplier images are untouched in keychain_extract."
+}

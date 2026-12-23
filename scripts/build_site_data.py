@@ -303,6 +303,13 @@ COPY = {
 
 
 def main():
+    audit = json.loads((SITE / "src" / "data" / "image_audit.json").read_text("utf-8"))
+    excluded_images = {(x["offer_id"], x["file"]) for x in audit["excluded"]}
+    public_products = SITE / "public" / "images" / "products"
+    if public_products.exists():
+        shutil.rmtree(public_products)
+    public_products.mkdir(parents=True, exist_ok=True)
+
     rows = list(
         csv.DictReader(
             open(EXTRACT / "review" / "hero_shortlist_20.csv", encoding="utf-8-sig", newline="")
@@ -317,18 +324,20 @@ def main():
         dest_dir = SITE / "public" / "images" / "products" / oid
         dest_dir.mkdir(parents=True, exist_ok=True)
         images = []
-        for i, im in enumerate(p["images"]["main"], 1):
+        for im in p["images"]["main"]:
             src = EXTRACT / im["file"]
-            dest_name = f"main_{i:02d}{src.suffix.lower()}"
+            dest_name = src.name
+            if (oid, dest_name) in excluded_images:
+                continue
             dest = dest_dir / dest_name
-            if not dest.exists():
-                shutil.copy2(src, dest)
+            shutil.copy2(src, dest)
+            view_number = len(images) + 1
             images.append(
                 {
                     "src": f"/images/products/{oid}/{dest_name}",
                     "width": im["width"],
                     "height": im["height"],
-                    "alt": f"{row['working_title_en']} — view {i}",
+                    "alt": f"{row['working_title_en']} — view {view_number}",
                 }
             )
         tags = [x.strip() for x in row["theme_tags_draft"].split(";") if x.strip()]

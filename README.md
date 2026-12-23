@@ -40,6 +40,7 @@ The 20 featured products are a first editorial cut from the approved **99-item s
 - The inquiry form is a working UI only; it is not connected to an inbox, so it does not send or store data.
 - Product copy is a working draft. Dimensions flagged in product JSON as reference notes still need supplier/sample confirmation.
 - Supplier catalogue photos are used for preview only. Confirm image usage rights before launch.
+- `src/data/image_audit.json` records the OCR check of the 100 main images: 8 images with Chinese text/watermarks were removed from the site and 5 OCR false positives (music waveform / cross motif) were visually cleared and kept. The supplier images in `keychain_extract` are untouched.
 
 To make a production build:
 
