@@ -6,7 +6,7 @@ Live preview (Cloudflare Pages): <https://keychain-preview.pages.dev/>
 
 Source backup: <https://github.com/nbfangli-cmyk/keychain-preview>
 
-The preview is intentionally `noindex, nofollow`; the form is a UI-only preview and does not transmit data. The earlier GitHub Pages deployment has been retired; Cloudflare Pages is the single public preview.
+The preview is intentionally `noindex, nofollow`; the form is a UI-only preview and does not transmit data. The earlier GitHub Pages URL now redirects to Cloudflare Pages; Cloudflare Pages is the public preview.
 
 ## Run locally
 
