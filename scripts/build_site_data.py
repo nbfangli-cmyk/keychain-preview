@@ -1,3 +1,5 @@
+"""Original 20-product copy source. Current catalogue builder: build_full_catalog.py."""
+
 import csv
 import json
 import shutil

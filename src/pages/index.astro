@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import products from '../data/products.json';
+import categories from '../data/categories.json';
 
-const featured = products.slice(0, 8);
+const featured = products.filter((product) => product.rank != null).slice(0, 8);
 const collage = [products[2], products[0], products[6]];
+const counts = Object.fromEntries(categories.map((category) => [category.slug, products.filter((product) => product.category === category.slug).length]));
+const totalCount = products.length;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -32,6 +35,7 @@ const organization = {
           <a class="btn" href="/custom-keychains/">How custom work works</a>
         </div>
         <ul class="hero-notes" aria-label="What the service covers">
+          <li>{counts.keychains} keychains · {counts.bookmarks} bookmarks · {counts['metal-cards']} metal cards · {counts.coins} coins</li>
           <li>Custom engraving &amp; colour options</li>
           <li>Sampling &amp; production coordination</li>
           <li>Gift packaging options</li>
@@ -90,16 +94,38 @@ const organization = {
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">First edit · 20 styles</p>
+          <p class="eyebrow">First edit · {featured.length} of {totalCount} styles</p>
           <h2 id="featured-heading">A few good places to begin.</h2>
         </div>
-        <p>Hand-picked from our approved range for the preview. Each one can be quoted, sampled and adapted to your brief.</p>
+        <p>A starting point from the full {totalCount}-piece catalogue. Each one can be quoted, sampled and adapted to your brief.</p>
       </div>
       <div class="product-grid">
         {featured.map((product, index) => <ProductCard product={product} eager={index < 4} />)}
       </div>
       <div style="margin-top: 2.5rem;">
-        <a class="btn" href="/keychains/">View all featured keychains <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="/keychains/">View all {counts.keychains} keychains <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule" aria-labelledby="collections-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The rest of the catalogue</p>
+          <h2 id="collections-heading">Four collections. One small-gift edit.</h2>
+        </div>
+        <p>Custom keychains are the core, but the same metalwork lends itself to bookmarks, wallet cards and pocket coins. Browse each collection.</p>
+      </div>
+      <div class="category-grid">
+        {categories.map((category) => (
+          <a class="category-card" href={`/${category.slug}/`}>
+            <span class="category-count">{String(counts[category.slug] ?? 0).padStart(2, '0')}</span>
+            <span class="category-name">{category.name}</span>
+            <span class="category-copy">{category.description}</span>
+            <span class="card-cta">Explore <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

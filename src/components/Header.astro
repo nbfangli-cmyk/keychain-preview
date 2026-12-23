@@ -2,6 +2,9 @@
 const path = Astro.url.pathname;
 const links = [
   { href: '/keychains/', label: 'Keychains' },
+  { href: '/bookmarks/', label: 'Bookmarks' },
+  { href: '/metal-cards/', label: 'Metal cards' },
+  { href: '/coins/', label: 'Coins' },
   { href: '/custom-keychains/', label: 'Custom work' },
   { href: '/about/', label: 'About' },
 ];
@@ -10,7 +13,7 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 <div class="preview-strip">
   <span>Preview build</span>
   <span>English edition</span>
-  <span>20 featured styles · catalogue in progress</span>
+  <span>99 styles · keychains · bookmarks · cards · coins</span>
 </div>
 <header class="site-header">
   <div class="container nav">

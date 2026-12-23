@@ -26,13 +26,16 @@ pnpm preview
 ## What is built
 
 - Home page
-- `/keychains/` — 20 featured keychains with category filters
-- 20 product pages under `/keychains/<slug>/` with gallery, highlights, specs, related styles and quote CTA
+- `/keychains/` — 72 keychains with category filters
+- `/bookmarks/` — 12 metal bookmarks
+- `/metal-cards/` — 6 metal wallet cards
+- `/coins/` — 9 coins and pocket tokens
+- 99 product pages under `/<category>/<slug>/` with gallery, specs, related styles and quote CTA
 - `/custom-keychains/` — service landing page with FAQ and FAQPage structured data
 - `/about/` and `/request-a-quote/`
 - 404, conditional robots and sitemap endpoints
 
-The 20 featured products are a first editorial cut from the approved **99-item scope** (72 keychains + 27 bookmarks / metal cards / coins). The remaining 79 approved listings still need English titles, slugs, copy and final images before they are added as pages.
+The catalogue now contains the whole approved **99-item scope**: 72 keychains, 12 bookmarks, 6 metal cards and 9 coins / pocket tokens. The first 20 keychains keep their longer editorial copy; the other 79 have shorter working-draft English copy.
 
 ## Preview behaviour
 
@@ -40,7 +43,8 @@ The 20 featured products are a first editorial cut from the approved **99-item s
 - The inquiry form is a working UI only; it is not connected to an inbox, so it does not send or store data.
 - Product copy is a working draft. Dimensions flagged in product JSON as reference notes still need supplier/sample confirmation.
 - Supplier catalogue photos are used for preview only. Confirm image usage rights before launch.
-- `src/data/image_audit.json` records the OCR check of the 100 main images: 8 images with Chinese text/watermarks were removed from the site and 5 OCR false positives (music waveform / cross motif) were visually cleared and kept. The supplier images in `keychain_extract` are untouched.
+- `src/data/image_audit_full.json` records the two-pass OCR check of all 493 main images. **83 images were excluded** (68 first-pass, including 8 from the original 20-product edit, + 15 new contrast-enhanced flags); 410 clean main images remain. The supplier images in `keychain_extract` are untouched.
+- Four products lost all five main images after the audit: `1069764427001` uses four clean SKU views; `740074333206` uses two clean detail-gallery views; `814897464913` has family-relation labels whited out on three images (Arabic inscription unchanged); `864390840998` uses an English-only placeholder until a clean supplier photo is available. These are **420 gallery images** on the site in total.
 
 To make a production build:
 
@@ -54,8 +58,11 @@ The sitemap endpoint enables itself when both `PUBLIC_NOINDEX=false` and `SITE_U
 
 ## Data and copy
 
-- `src/data/products.json` — 20 English product cards used by the site (generated, do not hand-edit the JSON for copy changes)
-- `scripts/build_site_data.py` — source for the English copy + copies the 100 main images into `public/images/products/`
+- `src/data/products.json` — 99 English product records used by the site (generated, do not hand-edit the JSON for copy changes)
+- `scripts/build_full_catalog.py` — current builder; combines the 20 hero records, the 79 edited records and the audited images into `products.json` and `public/images/products/`
+- `scripts/rest_editorial.py` — working English title/summary/eyebrow/tags for the 79 products added after the first edit
+- `scripts/build_site_data.py` — original hero-copy source, still imported by the current builder
+- `src/data/replacement_images/` — clean replacements/cleaned variants used where no unflagged main images remained
 - `..\keychain_extract\` — full 119-item extracted dataset, approved-scope files, OCR and review packs
 - `..\keychain_extract\review\final_scope.json` — approved 99-item scope
 - `..\keychain_extract\review\site_taxonomy_draft.md` — category and facet direction

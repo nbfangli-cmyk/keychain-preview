@@ -1,14 +1,113 @@
 {
-  "method": "RapidOCR on all 100 site main images, followed by visual review of every OCR-flagged image",
-  "scanned_images": 100,
-  "flagged_images": 13,
-  "excluded_images": 8,
-  "false_positive_flags": 5,
+  "method": "RapidOCR pass over all 99 approved products' main images, plus a second contrast-enhanced OCR pass over images that passed the first pass. Conservative exclusion: any newly added product image with a Chinese OCR hit was removed rather than edited; previously reviewed top-20 false positives were kept.",
+  "scanned_main_images": 493,
+  "first_pass_hero20_flags": 13,
+  "excluded_images": 83,
+  "excluded_products": 42,
+  "first_pass_remaining_flags_excluded": 60,
+  "enhanced_pass_new_flags_excluded": 15,
+  "clean_main_images": 410,
+  "products_with_zero_clean_main_images": [
+    "1069764427001",
+    "740074333206",
+    "814897464913",
+    "864390840998"
+  ],
   "excluded": [
+    {
+      "offer_id": "1069764427001",
+      "file": "main_01.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 豆包A成"
+    },
+    {
+      "offer_id": "1069764427001",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 福 / 豆包AI生成"
+    },
+    {
+      "offer_id": "1069764427001",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 豆包AI生成"
+    },
+    {
+      "offer_id": "1069764427001",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 豆包AI生成"
+    },
+    {
+      "offer_id": "1069764427001",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 豆包AI生成"
+    },
+    {
+      "offer_id": "1070286538017",
+      "file": "main_03.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 一"
+    },
     {
       "offer_id": "1070824229352",
       "file": "main_05.webp",
       "reason": "OCR: 豆包AI生成 — AI-generation watermark"
+    },
+    {
+      "offer_id": "715609897832",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 义乌市瑾航饰品有限"
+    },
+    {
+      "offer_id": "715609897832",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 饰品有限"
+    },
+    {
+      "offer_id": "715609897832",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 义乌市瑾航饰品有限公司"
+    },
+    {
+      "offer_id": "715609897832",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 义乌市瑾航饰品有限"
+    },
+    {
+      "offer_id": "715997880842",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 祝福寄语促销赠品 / 企业文化旅游纪念 / 宠物身份标识 / 商用广告周年纪念 / 身份编号情谊礼物 / 可编辑图案+文字"
+    },
+    {
+      "offer_id": "715997880842",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 商用广告 / 可双面刻字 / 祝福寄语 / DIY内容"
+    },
+    {
+      "offer_id": "715997880842",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 企业精神 办公文化"
+    },
+    {
+      "offer_id": "723476089513",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 分"
+    },
+    {
+      "offer_id": "723476089513",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 美 / 美 / 美"
+    },
+    {
+      "offer_id": "724482065858",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: S,人Wwnw"
+    },
+    {
+      "offer_id": "725783973380",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 天 / 美"
+    },
+    {
+      "offer_id": "726935258971",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 人"
     },
     {
       "offer_id": "730128703369",
@@ -21,9 +120,54 @@
       "reason": "Chinese label cards: 定制 / 任何 / 图案 / 文字 / LOGO"
     },
     {
+      "offer_id": "738513369646",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 方案五 / 正面 / 反面"
+    },
+    {
+      "offer_id": "738513369646",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 方案三 / 正面 / 反面"
+    },
+    {
+      "offer_id": "738513369646",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 内容定制 / 图案 / 文字 / 正面 / 反面 / 尺寸：26*27mm、35*38mm / 颜色：钢色、电镀"
+    },
+    {
+      "offer_id": "738513369646",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 方案一 / 正面 / 反面"
+    },
+    {
       "offer_id": "739361254518",
       "file": "main_04.webp",
       "reason": "Chinese measurement labels: 内径：2.2cm / 重量：约6.2g / 黑色"
+    },
+    {
+      "offer_id": "740074333206",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 正面 / 反面"
+    },
+    {
+      "offer_id": "740074333206",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 正面 / 反面"
+    },
+    {
+      "offer_id": "740074333206",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 正面 / 反面"
+    },
+    {
+      "offer_id": "740074333206",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 正面 / 反面"
+    },
+    {
+      "offer_id": "740074333206",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 正面 / 反面"
     },
     {
       "offer_id": "743404913487",
@@ -31,9 +175,104 @@
       "reason": "Chinese measurement labels: 重量：约9g / 约：36MM"
     },
     {
+      "offer_id": "747800422887",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 口 / 太阳 / 晴天"
+    },
+    {
+      "offer_id": "749445195548",
+      "file": "main_02.jpg",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 39 1川"
+    },
+    {
+      "offer_id": "752951179845",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 反面 / 正面"
+    },
+    {
+      "offer_id": "752951179845",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 反面 / 正面"
+    },
+    {
+      "offer_id": "758525537929",
+      "file": "main_01.jpg",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 比o"
+    },
+    {
+      "offer_id": "758525537929",
+      "file": "main_04.jpg",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 有"
+    },
+    {
+      "offer_id": "761472253105",
+      "file": "main_03.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 业 / 口"
+    },
+    {
+      "offer_id": "769721838150",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 品 / 三"
+    },
+    {
+      "offer_id": "769721838150",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 田"
+    },
+    {
+      "offer_id": "777870876358",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 必 / 火"
+    },
+    {
+      "offer_id": "777870876358",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 北"
+    },
+    {
+      "offer_id": "777870876358",
+      "file": "main_04.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 必"
+    },
+    {
+      "offer_id": "777870876358",
+      "file": "main_05.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 必"
+    },
+    {
+      "offer_id": "779328885780",
+      "file": "main_03.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 以市准航商品 / 限公司"
+    },
+    {
+      "offer_id": "779328885780",
+      "file": "main_04.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 义乌市嘉航饰"
+    },
+    {
       "offer_id": "779328885780",
       "file": "main_05.webp",
       "reason": "Faint Chinese company watermark: 限公司"
+    },
+    {
+      "offer_id": "779703364165",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 食"
+    },
+    {
+      "offer_id": "780134136116",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 女★"
+    },
+    {
+      "offer_id": "780596172546",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 一IF一"
+    },
+    {
+      "offer_id": "780596172546",
+      "file": "main_03.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 一IF/"
     },
     {
       "offer_id": "782051449936",
@@ -44,12 +283,162 @@
       "offer_id": "782051449936",
       "file": "main_05.webp",
       "reason": "Chinese label cards: 多种颜色 / 任意图案 / 来图定制 / 文字LOGO"
+    },
+    {
+      "offer_id": "785113459367",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 物抄"
+    },
+    {
+      "offer_id": "797589828754",
+      "file": "main_01.jpg",
+      "reason": "OCR detected Chinese text: 品 / 免费 / 20年线下工厂 / 设计 / 可接加急订单 / 品质保证"
+    },
+    {
+      "offer_id": "797589828754",
+      "file": "main_02.jpg",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 品"
+    },
+    {
+      "offer_id": "797589828754",
+      "file": "main_04.jpg",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 品"
+    },
+    {
+      "offer_id": "811625455157",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 不锈钢 / 书签 / 激光 / 印刷材料 / 色 / 可选"
+    },
+    {
+      "offer_id": "812545629546",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 激光雕刻logo / 支持来图定制 / 黑色卡片：尺寸85*55（毫米） / 材质/重量：氧化铝（5克），不锈钢（30克) / 氧化铝银色卡片刻字是白色字体，氧化铝黑色卡片是白色字体"
+    },
+    {
+      "offer_id": "814284563614",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 可定制 / 可定制"
+    },
+    {
+      "offer_id": "814897464913",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 爸爸 / 妈妈 / 奶奶 / 山山 / 了 / i了 / 女儿 / 儿子 / 兄弟 / 了"
+    },
+    {
+      "offer_id": "814897464913",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 爷爷"
+    },
+    {
+      "offer_id": "814897464913",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 奶奶 / i了"
+    },
+    {
+      "offer_id": "814897464913",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 爸爸"
+    },
+    {
+      "offer_id": "814897464913",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 妈妈"
+    },
+    {
+      "offer_id": "820523723987",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 自"
+    },
+    {
+      "offer_id": "820591488687",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 业"
+    },
+    {
+      "offer_id": "824486635065",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 限公司"
+    },
+    {
+      "offer_id": "824486635065",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 义鸟市瑾航饰品有限公司"
+    },
+    {
+      "offer_id": "826862728372",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 如"
+    },
+    {
+      "offer_id": "826862728372",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 如"
+    },
+    {
+      "offer_id": "827268908889",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 乌瑾航饰品育服公"
+    },
+    {
+      "offer_id": "827268908889",
+      "file": "main_03.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 文乌市瑾航饰品有限公司"
+    },
+    {
+      "offer_id": "841689738376",
+      "file": "main_05.webp",
+      "reason": "Contrast-enhanced OCR detected Chinese text (conservative exclusion): 装"
+    },
+    {
+      "offer_id": "864390840998",
+      "file": "main_01.webp",
+      "reason": "OCR detected Chinese text: 品有 / 董"
+    },
+    {
+      "offer_id": "864390840998",
+      "file": "main_02.webp",
+      "reason": "OCR detected Chinese text: 义乌市瑾 / 有限公司"
+    },
+    {
+      "offer_id": "864390840998",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 义乌市瑾 / 有限公司"
+    },
+    {
+      "offer_id": "864390840998",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 义乌市瑾 / 有限公司"
+    },
+    {
+      "offer_id": "864390840998",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 义乌市 / 品有限公司"
+    },
+    {
+      "offer_id": "906120264563",
+      "file": "main_03.webp",
+      "reason": "OCR detected Chinese text: 重量：约9g / 约：36MM"
+    },
+    {
+      "offer_id": "942517825402",
+      "file": "main_04.webp",
+      "reason": "OCR detected Chinese text: 义乌市仟琳饰品有限公司"
+    },
+    {
+      "offer_id": "942517825402",
+      "file": "main_05.webp",
+      "reason": "OCR detected Chinese text: 义乌市仟琳饰品有限公司"
     }
   ],
   "false_positive_flags_kept": [
     {
       "offer_id": "782315640713",
-      "files": ["main_01.webp", "main_02.webp", "main_03.webp", "main_04.webp"],
+      "files": [
+        "main_01.webp",
+        "main_02.webp",
+        "main_03.webp",
+        "main_04.webp"
+      ],
       "reason": "OCR read parts of the music waveform as CJK-like shapes; visual review shows no Chinese text"
     },
     {
@@ -58,5 +447,11 @@
       "reason": "OCR read a cross/star motif as 十; visual review shows no Chinese text"
     }
   ],
-  "decision": "Exclude images containing Chinese instead of editing the supplier photos. First remaining clean image becomes the cover; original supplier images are untouched in keychain_extract."
+  "replacement_images": {
+    "1069764427001": "Four clean SKU views used because all five main images were flagged (including AI-generation watermark).",
+    "740074333206": "Two clean detail-gallery views used because all five main images had Chinese 正面/反面 labels.",
+    "814897464913": "Three main images have family-relation Chinese labels removed by a white patch over that label only; Arabic inscription is unchanged and was not machine-translated.",
+    "864390840998": "English-only placeholder used because every supplier image contains a Chinese company watermark and no clean replacement was available."
+  },
+  "decision": "No image with detected Chinese text is served on the site. Supplier originals in keychain_extract remain untouched; cleaned/replacement images live only in src/data/replacement_images. Never use OCR hits as facts about product quality."
 }

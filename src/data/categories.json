@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "keychains",
+    "navLabel": "Keychains",
+    "name": "Keychains",
+    "eyebrow": "The keychain collection",
+    "headline": "Small pieces, many directions.",
+    "intro": "From blank engraving tags to message keychains, novelty charms and bottle openers — explore the full keychain range.",
+    "description": "Browse custom keychain styles: blank engraving tags, family-message keychains, music-code tags, novelty charms and more."
+  },
+  {
+    "slug": "bookmarks",
+    "navLabel": "Bookmarks",
+    "name": "Bookmarks",
+    "eyebrow": "Metal bookmarks",
+    "headline": "A small keepsake for every reader.",
+    "intro": "Slim metal bookmarks for teachers, graduates, book clubs and reading lovers — with leaf, feather, animal and message motifs.",
+    "description": "Browse custom metal bookmark styles for teachers, graduates, book clubs and reading lovers."
+  },
+  {
+    "slug": "metal-cards",
+    "navLabel": "Metal cards",
+    "name": "Metal cards",
+    "eyebrow": "Metal wallet cards",
+    "headline": "A few words that stay in the wallet.",
+    "intro": "Slim engraved cards for couples, parents and thank-you gifts — made to sit in a wallet, purse or card holder.",
+    "description": "Browse engraved metal wallet card styles for couples, parents and thank-you gifts."
+  },
+  {
+    "slug": "coins",
+    "navLabel": "Coins",
+    "name": "Coins & tokens",
+    "eyebrow": "Coins & pocket tokens",
+    "headline": "A little token. A clear decision.",
+    "intro": "Decision coins, pocket hugs and lucky tokens — small keepsakes for new parents, friends and everyday dilemmas.",
+    "description": "Browse decision coins, pocket tokens and lucky coins for new parents, friends and small gifts."
+  }
+]

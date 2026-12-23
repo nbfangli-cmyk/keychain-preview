@@ -9,10 +9,13 @@ export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/',
     '/keychains/',
+    '/bookmarks/',
+    '/metal-cards/',
+    '/coins/',
     '/custom-keychains/',
     '/about/',
     '/request-a-quote/',
-    ...products.map((product) => `/keychains/${product.slug}/`),
+    ...products.map((product) => `/${product.category}/${product.slug}/`),
   ];
   const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
   const baseUrl = new URL(base, site);

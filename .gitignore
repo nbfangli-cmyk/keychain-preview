@@ -5,3 +5,4 @@ dist/
 _deploy_root/
 .env
 *.log
+__pycache__/
