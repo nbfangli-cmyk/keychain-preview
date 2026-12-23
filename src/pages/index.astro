@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import products from '../data/products.json';
+
+const featured = products.slice(0, 8);
+const collage = [products[2], products[0], products[6]];
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Custom Keychains & Metal Gifts',
+  description: 'A custom keychain and metal-gift service for brands, retailers and gift campaigns.',
+};
+---
+<BaseLayout
+  title="Custom Keychains & Metal Gifts — Made to Your Brief"
+  description="A custom keychain and metal-gift service for brands, retailers and gift campaigns. Share your idea, logo or artwork and we help take it from sample to packed order."
+  jsonLd={organization}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Custom keychains &amp; metal gifts</p>
+        <h1>Small objects. <em>Your</em> story.</h1>
+        <p class="lede">
+          We turn your logo, words or idea into custom keychains and small metal gifts — from the
+          first artwork check to the packed order.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/keychains/">Explore featured styles <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="/custom-keychains/">How custom work works</a>
+        </div>
+        <ul class="hero-notes" aria-label="What the service covers">
+          <li>Custom engraving &amp; colour options</li>
+          <li>Sampling &amp; production coordination</li>
+          <li>Gift packaging options</li>
+        </ul>
+      </div>
+      <div class="hero-collage" aria-label="A selection of keychain designs">
+        <figure class="hero-shot hero-shot-a">
+          <img src={collage[0].images[0].src} alt={collage[0].images[0].alt} width={collage[0].images[0].width} height={collage[0].images[0].height} fetchpriority="high" />
+        </figure>
+        <div>
+          <figure class="hero-shot hero-shot-b">
+            <img src={collage[1].images[0].src} alt={collage[1].images[0].alt} width={collage[1].images[0].width} height={collage[1].images[0].height} />
+          </figure>
+          <figure class="hero-shot hero-shot-c">
+            <img src={collage[2].images[0].src} alt={collage[2].images[0].alt} width={collage[2].images[0].width} height={collage[2].images[0].height} loading="lazy" />
+          </figure>
+        </div>
+        <div class="hero-stamp" aria-hidden="true">Made to order<small>from your brief</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-rule" aria-labelledby="starting-points-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Three ways to start</p>
+          <h2 id="starting-points-heading">A blank tag. A message. A tiny tool.</h2>
+        </div>
+        <p>Good keychains do more than hold keys. Pick a starting point and tell us what your customer, team or campaign needs to carry.</p>
+      </div>
+      <div class="editorial-grid">
+        <article class="editorial-item">
+          <span class="editorial-number">01</span>
+          <h3>Start from a blank</h3>
+          <p>Round, square, heart and dog-tag shapes ready for a logo, a name or a short line of text. Choose a finish and let the artwork do the work.</p>
+          <p><a class="link-arrow" href="/keychains/?filter=blank-custom">See blank &amp; custom styles <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="editorial-item">
+          <span class="editorial-number">02</span>
+          <h3>Give a message</h3>
+          <p>A quote for Dad, a thank-you for a teacher, a gentle reminder for a friend. Pick a design and we will help with the wording.</p>
+          <p><a class="link-arrow" href="/keychains/?filter=messages">See gift &amp; message styles <span aria-hidden="true">→</span></a></p>
+        </article>
+        <article class="editorial-item">
+          <span class="editorial-number">03</span>
+          <h3>Add a small function</h3>
+          <p>Music-code tags, medical-alert hearts and miniature tools make a gift useful after the unwrapping. Start with the job it needs to do.</p>
+          <p><a class="link-arrow" href="/keychains/?filter=everyday">See everyday &amp; novelty styles <span aria-hidden="true">→</span></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">First edit · 20 styles</p>
+          <h2 id="featured-heading">A few good places to begin.</h2>
+        </div>
+        <p>Hand-picked from our approved range for the preview. Each one can be quoted, sampled and adapted to your brief.</p>
+      </div>
+      <div class="product-grid">
+        {featured.map((product, index) => <ProductCard product={product} eager={index < 4} />)}
+      </div>
+      <div style="margin-top: 2.5rem;">
+        <a class="btn" href="/keychains/">View all featured keychains <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-band" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="process-top">
+        <div>
+          <p class="eyebrow">From idea to handover</p>
+          <h2 id="process-heading">One clear path. Fewer surprises.</h2>
+        </div>
+        <p class="intro">You do not need a production background to get a good result. We turn the brief into clear options, then check the details with you at each decision point.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Share the brief</h3>
+          <p>Send a reference, artwork or a plain description of the idea. A rough sketch is enough to start.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Review the options</h3>
+          <p>We confirm a practical shape, finish, colour route and packing option, then quote against your quantity.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Approve the sample</h3>
+          <p>A physical pre-production sample lets you check the scale, finish and message before the full run.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">04</span>
+          <h3>Produce &amp; pack</h3>
+          <p>We stay on the order through production, a final check and packing, then coordinate collection or dispatch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="brief-heading">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow">Have a project in mind?</p>
+          <h2 id="brief-heading">Tell us what it needs to say.</h2>
+          <p>One line, a logo file or a link to something you like is enough to begin. We will come back with the practical next step.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="/request-a-quote/">Request a quote <span class="btn-arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="/about/">Meet the service</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

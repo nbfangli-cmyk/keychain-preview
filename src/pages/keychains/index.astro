@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import products from '../../data/products.json';
+
+const filterDefs = [
+  { id: 'all', label: 'All styles' },
+  { id: 'blank-custom', label: 'Blank & custom' },
+  { id: 'messages', label: 'Gifts & messages' },
+  { id: 'music', label: 'Music & guitar' },
+  { id: 'animals', label: 'Animals & novelty' },
+  { id: 'everyday', label: 'Tools, science & care' },
+];
+
+function groupsFor(product: (typeof products)[number]) {
+  const groups = ['all'];
+  const tags = product.tags;
+  if (tags.includes('blank-custom')) groups.push('blank-custom');
+  if (tags.some((tag) => ['dad-gift', 'family-gift', 'brother-gift', 'sister-gift', 'love-couple', 'encouragement', 'faith-inspiration', 'quote'].includes(tag))) {
+    groups.push('messages');
+  }
+  if (tags.includes('music-guitar')) groups.push('music');
+  if (tags.includes('pets-animals')) groups.push('animals');
+  if (tags.some((tag) => ['tools', 'medical-nurse', 'teacher-school'].includes(tag))) groups.push('everyday');
+  return groups.join(' ');
+}
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+    { '@type': 'ListItem', position: 2, name: 'Keychains', item: '/keychains/' },
+  ],
+};
+---
+<BaseLayout
+  title="Featured Keychains — Custom Keychains & Metal Gifts"
+  description="Browse 20 featured custom keychain styles: blank engraving tags, family message keychains, music-code tags, novelty charms and more."
+  jsonLd={breadcrumbs}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Keychains</li>
+      </ol>
+    </nav>
+    <header class="page-head">
+      <p class="eyebrow">Featured edit · 20 keychains</p>
+      <h1>Small pieces, many directions.</h1>
+      <p>Blank tags for logos, message keychains for gifting, and a little novelty for everything else. Use the filters to narrow the edit, then open a style for the full view.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <div class="filter-bar" role="group" aria-label="Filter styles">
+      {filterDefs.map((filter, i) => (
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter={filter.id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >{filter.label}</button>
+      ))}
+      <span class="filter-count" aria-live="polite">20 styles</span>
+    </div>
+
+    <section aria-label="Keychain catalogue" id="catalogue">
+      <div class="product-grid">
+        {products.map((product, index) => (
+          <ProductCard product={product} groups={groupsFor(product)} eager={index < 4} />
+        ))}
+      </div>
+    </section>
+
+    <div class="cta-band" style="margin-top: clamp(3rem, 6vw, 6rem);">
+      <div>
+        <p class="eyebrow">A blank you don't see here?</p>
+        <h2>Bring us the shape in your head.</h2>
+        <p>These 20 are a first edit from a wider keychain range. Tell us your idea and we will tell you what is feasible, what it costs and how long it takes.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/request-a-quote/">Start a project <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.product-card'));
+  const count = document.querySelector<HTMLElement>('.filter-count');
+
+  function applyFilter(filterId: string) {
+    let shown = 0;
+    for (const card of cards) {
+      const groups = (card.dataset.groups ?? '').split(' ');
+      const visible = filterId === 'all' || groups.includes(filterId);
+      card.hidden = !visible;
+      if (visible) shown += 1;
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === filterId));
+    }
+    if (count) count.textContent = `${shown} styles`;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const filterId = button.dataset.filter ?? 'all';
+      applyFilter(filterId);
+      history.replaceState(null, '', filterId === 'all' ? location.pathname : `?filter=${filterId}`);
+    });
+  }
+
+  const requested = new URLSearchParams(location.search).get('filter');
+  if (requested && buttons.some((button) => button.dataset.filter === requested)) {
+    applyFilter(requested);
+  }
+</script>

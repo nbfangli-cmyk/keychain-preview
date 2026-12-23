@@ -1,0 +1,49 @@
+---
+const path = Astro.url.pathname;
+const links = [
+  { href: '/keychains/', label: 'Keychains' },
+  { href: '/custom-keychains/', label: 'Custom work' },
+  { href: '/about/', label: 'About' },
+];
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+<div class="preview-strip">
+  <span>Preview build</span>
+  <span>English edition</span>
+  <span>20 featured styles · catalogue in progress</span>
+</div>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="Custom Keychains and Metal Gifts — home">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-copy">
+        <strong>Custom Keychains</strong>
+        <small>&amp; metal gifts</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="primary-nav" class="nav-links" aria-label="Primary navigation">
+      {links.map((link) => (
+        <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+      ))}
+      <a class="btn btn-primary" href="/request-a-quote/">Start a project</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = document.querySelector<HTMLElement>('.nav-links');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+</script>

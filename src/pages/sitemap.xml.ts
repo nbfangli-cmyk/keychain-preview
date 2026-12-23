@@ -1,0 +1,24 @@
+import type { APIRoute } from 'astro';
+import products from '../data/products.json';
+
+export const GET: APIRoute = ({ site }) => {
+  const isPreview = import.meta.env.PUBLIC_NOINDEX !== 'false';
+  if (!site || isPreview) {
+    return new Response('Sitemap is disabled for the preview / until SITE_URL is set.\n', { status: 404 });
+  }
+  const paths = [
+    '/',
+    '/keychains/',
+    '/custom-keychains/',
+    '/about/',
+    '/request-a-quote/',
+    ...products.map((product) => `/keychains/${product.slug}/`),
+  ];
+  const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+  const baseUrl = new URL(base, site);
+  const urls = paths
+    .map((path) => `<url><loc>${new URL(path.replace(/^\/+/, ''), baseUrl).href}</loc></url>`)
+    .join('');
+  const body = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
+  return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+};

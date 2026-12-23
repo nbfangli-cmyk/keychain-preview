@@ -1,0 +1,38 @@
+---
+interface Props {
+  product: {
+    rank: number;
+    slug: string;
+    title: string;
+    eyebrow: string;
+    summary: string;
+    images: { src: string; alt: string; width: number; height: number }[];
+  };
+  eager?: boolean;
+  groups?: string;
+}
+
+const { product, eager = false, groups } = Astro.props;
+const cover = product.images[0];
+---
+<article class="product-card" data-groups={groups}>
+  <a class="card-link" href={`/keychains/${product.slug}/`}>
+    <div class="card-media">
+      <img
+        src={cover.src}
+        alt={cover.alt}
+        width={cover.width}
+        height={cover.height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      <span class="card-index" aria-hidden="true">{String(product.rank).padStart(2, '0')}</span>
+    </div>
+    <div class="card-copy">
+      <p class="eyebrow">{product.eyebrow}</p>
+      <h3>{product.title}</h3>
+      <p>{product.summary}</p>
+      <span class="card-cta">View details <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+</article>

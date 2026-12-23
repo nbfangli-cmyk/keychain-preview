@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    q: 'What is the minimum order?',
+    a: 'It depends on the base style, finish and packing. We confirm the usable MOQ with your quotation rather than publishing one number that would not hold for every design.',
+  },
+  {
+    q: 'Can I add my logo?',
+    a: 'Yes — most styles in the range can be personalised on a blank face or a message tag. Share your artwork and we will confirm the best method for the chosen piece.',
+  },
+  {
+    q: 'What artwork should I send?',
+    a: 'A vector file such as AI, EPS, PDF or SVG gives the cleanest starting point. A high-resolution PNG or a clear photo is enough to start the conversation.',
+  },
+  {
+    q: 'Can you match a colour?',
+    a: 'Share a Pantone reference or a physical swatch. Colour is confirmed on a pre-production sample, because metal finish and lighting change how a colour reads.',
+  },
+  {
+    q: 'What packaging options are there?',
+    a: 'Individual bags, pouches and gift boxes appear across the range. We will quote presentation options as part of your order.',
+  },
+  {
+    q: 'Are prices shown online?',
+    a: 'No. Each design is quoted against the artwork, finish, quantity and packing route. Send the brief and we will price the specific project.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="Custom Keychains, Made to Your Brief | Custom Keychains & Metal Gifts"
+  description="Custom keychains for brands, retailers and gift campaigns. Bring a logo, message or reference — we help with artwork, sampling, finish, packaging and production follow-up."
+  jsonLd={faqLd}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Custom keychains</li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <p class="eyebrow">Custom keychains</p>
+      <h1>Your idea. Made small enough to carry.</h1>
+      <p>A keychain is a tiny canvas — a logo, a message, a joke, a date. We help choose the right blank and finish, then coordinate the sample and production so the finished piece still feels like your idea.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/request-a-quote/">Start a custom brief <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href="/keychains/">Browse blank styles</a>
+      </div>
+    </header>
+
+    <section class="section-rule section" aria-labelledby="customise-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What can change</p>
+          <h2 id="customise-heading">Four decisions make the piece.</h2>
+        </div>
+        <p>You do not need to solve these alone. Tell us how the keychain will be used and we will narrow the options to a practical route.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <span>01</span>
+          <h3>Logo &amp; artwork</h3>
+          <p>Send a vector logo or a clear reference. We check what will reproduce cleanly at the scale of the chosen blank and suggest the simplest layout that still reads.</p>
+        </article>
+        <article class="service-card">
+          <span>02</span>
+          <h3>Shape &amp; structure</h3>
+          <p>Round tags, rectangles, hearts, dog-tag shapes, puzzle pieces and small charms. Start from an existing form or ask whether a custom outline is practical.</p>
+        </article>
+        <article class="service-card">
+          <span>03</span>
+          <h3>Finish &amp; colour</h3>
+          <p>Compare silver, black, gold and rose-gold tones, colour accents, epoxy domes and textured faces. Approve colour on a physical sample, not on a screen.</p>
+        </article>
+        <article class="service-card">
+          <span>04</span>
+          <h3>Gift packaging</h3>
+          <p>Turn a loose keychain into a ready-to-give object with pouches, backing cards or gift boxes. Packing can be quoted alongside your production run.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <section class="section process-band" aria-labelledby="custom-process-heading">
+    <div class="container">
+      <div class="process-top">
+        <div>
+          <p class="eyebrow">The working process</p>
+          <h2 id="custom-process-heading">The sample is the promise.</h2>
+        </div>
+        <p class="intro">A digital mock-up can only tell you so much. The physical pre-production sample is where size, weight, colour and wording get approved before the full run.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <h3>Brief &amp; reference</h3>
+          <p>Tell us what the piece is for, who receives it and the quantity range. Share artwork, a sketch or something you like.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <h3>Options &amp; quote</h3>
+          <p>We propose the base, finish, personalisation route and packaging, then quote against your quantity.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <h3>Sample approval</h3>
+          <p>You review the physical sample against the agreed artwork and details. Production only starts after approval.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">04</span>
+          <h3>Production &amp; handover</h3>
+          <p>We coordinate the run, final check and packing, then agree collection or dispatch with you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Before you ask</p>
+          <h2 id="faq-heading">The questions that come up first.</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <div class="cta-band">
+      <div>
+        <p class="eyebrow">Ready when you are</p>
+        <h2>Start with the awkward question.</h2>
+        <p>Not sure what is possible, what quantity makes sense or how the artwork should be prepared? Put the rough idea in the form. That is what the first conversation is for.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/request-a-quote/">Request a quote <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
