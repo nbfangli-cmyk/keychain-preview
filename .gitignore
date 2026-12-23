@@ -1,7 +1,0 @@
-node_modules/
-dist/
-.astro/
-.shots/
-_deploy_root/
-.env
-*.log
