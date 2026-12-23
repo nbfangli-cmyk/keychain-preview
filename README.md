@@ -2,11 +2,11 @@
 
 An Astro static-site preview for a custom keychain and metal-gift **service provider** (not positioned as a factory).
 
-Live preview: <https://nbfangli-cmyk.github.io/keychain-preview/>
+Live preview (Cloudflare Pages): <https://keychain-preview.pages.dev/>
 
-GitHub repo: <https://github.com/nbfangli-cmyk/keychain-preview>
+Source backup: <https://github.com/nbfangli-cmyk/keychain-preview>
 
-The preview is intentionally `noindex, nofollow`; the form is a UI-only preview and does not transmit data.
+The preview is intentionally `noindex, nofollow`; the form is a UI-only preview and does not transmit data. The earlier GitHub Pages deployment has been retired; Cloudflare Pages is the single public preview.
 
 ## Run locally
 
@@ -69,8 +69,18 @@ The sitemap endpoint enables itself when both `PUBLIC_NOINDEX=false` and `SITE_U
 
 ## Deploy
 
-This is a static build. Host `dist/` on any static host. For the GitHub Pages project-site preview (`/<repo>/`), build with `SITE_URL` + `BASE_PATH=/<repo>/`, then run `scripts/rewrite_gh_pages.py <repo>` and publish `dist/` to the `gh-pages` branch.
+This is a static build hosted on **Cloudflare Pages**, project `keychain-preview` → <https://keychain-preview.pages.dev/>. Build for the root path (no `BASE_PATH`) and upload `dist/`:
+
+```powershell
+Remove-Item Env:BASE_PATH -ErrorAction SilentlyContinue
+$env:SITE_URL='https://keychain-preview.pages.dev'
+pnpm build
+# On this machine, use the existing signed-in wrangler installation:
+node "D:\ollama_generate\lenscompat\node_modules\wrangler\bin\wrangler.js" pages deploy dist --project-name keychain-preview --branch main
+```
+
+`scripts/rewrite_gh_pages.py` and the old `/keychain-preview/` path setup are kept only for history; do not run that rewrite for Cloudflare Pages.
 
 ## Checks
 
-`scripts/check_layout.mjs` and `scripts/check_interactions.mjs` use `puppeteer-core` with local Chrome to check responsive widths, broken images, filters, gallery, mobile navigation and the form preview.
+`scripts/check_layout.mjs` and `scripts/check_interactions.mjs` use `puppeteer-core` with local Chrome to check responsive widths, broken images, filters, gallery, mobile navigation and the form preview. `scripts/check_full_catalog.mjs` checks all four collections plus representative replacement-image pages at mobile and desktop widths against local or Cloudflare Pages (`PREVIEW_BASE`).
