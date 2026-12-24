@@ -31,6 +31,7 @@ pnpm preview
 - `/metal-cards/` — 6 metal wallet cards
 - `/coins/` — 9 coins and pocket tokens
 - 99 product pages under `/<category>/<slug>/` with gallery, specs, related styles and quote CTA
+- `/guides/` — buyer guides hub plus five long-form guides: supplier checklist, cost and MOQ, materials and logo methods, employee appreciation gifts, and trade-show giveaways
 - `/custom-keychains/` — service landing page with FAQ and FAQPage structured data
 - `/about/` and `/request-a-quote/`
 - 404, conditional robots and sitemap endpoints
@@ -63,6 +64,7 @@ The sitemap endpoint enables itself when both `PUBLIC_NOINDEX=false` and `SITE_U
 - `scripts/rest_editorial.py` — working English title/summary/eyebrow/tags for the 79 products added after the first edit
 - `scripts/build_site_data.py` — original hero-copy source, still imported by the current builder
 - `src/data/replacement_images/` — clean replacements/cleaned variants used where no unflagged main images remained
+- `src/content/guides/*.md` — the guide articles (Astro content collection via `src/content.config.ts`); internal links point to the service page, categories, product pages and sibling guides
 - `..\keychain_extract\` — full 119-item extracted dataset, approved-scope files, OCR and review packs
 - `..\keychain_extract\review\final_scope.json` — approved 99-item scope
 - `..\keychain_extract\review\site_taxonomy_draft.md` — category and facet direction
@@ -83,4 +85,4 @@ node "D:\ollama_generate\lenscompat\node_modules\wrangler\bin\wrangler.js" pages
 
 ## Checks
 
-`scripts/check_layout.mjs` and `scripts/check_interactions.mjs` use `puppeteer-core` with local Chrome to check responsive widths, broken images, filters, gallery, mobile navigation and the form preview. `scripts/check_full_catalog.mjs` checks all four collections plus representative replacement-image pages at mobile and desktop widths against local or Cloudflare Pages (`PREVIEW_BASE`).
+`scripts/check_layout.mjs` and `scripts/check_interactions.mjs` use `puppeteer-core` with local Chrome to check responsive widths, broken images, filters, gallery, mobile navigation and the form preview. `scripts/check_full_catalog.mjs` checks all four collections plus representative replacement-image pages at mobile and desktop widths against local or Cloudflare Pages (`PREVIEW_BASE`). `scripts/check_guides.mjs` checks the guide hub, TOC anchors, tables and guide cards on home, service and category pages.

@@ -3,11 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import products from '../data/products.json';
 import categories from '../data/categories.json';
+import { getCollection } from 'astro:content';
 
 const featured = products.filter((product) => product.rank != null).slice(0, 8);
 const collage = [products[2], products[0], products[6]];
 const counts = Object.fromEntries(categories.map((category) => [category.slug, products.filter((product) => product.category === category.slug).length]));
 const totalCount = products.length;
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 
 const organization = {
   '@context': 'https://schema.org',
@@ -126,6 +128,31 @@ const organization = {
             <span class="card-cta">Explore <span aria-hidden="true">↗</span></span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guides-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Buyer guides</p>
+          <h2 id="guides-heading">Before you order, ask better questions.</h2>
+        </div>
+        <p>Straight answers for B2B buyers: supplier checks, quote and MOQ factors, materials, employee gifts and trade-show giveaways.</p>
+      </div>
+      <div class="guide-grid">
+        {guides.slice(0, 3).map((guide) => (
+          <a class="guide-card" href={`/guides/${guide.data.slug}/`}>
+            <p class="eyebrow">{guide.data.readingMinutes} min read</p>
+            <h3>{guide.data.title}</h3>
+            <p>{guide.data.description}</p>
+            <span class="card-cta">Read guide <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+      <div style="margin-top: 2rem;">
+        <a class="btn" href="/guides/">All {guides.length} buyer guides <span class="btn-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

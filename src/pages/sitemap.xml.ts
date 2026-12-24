@@ -1,11 +1,13 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import products from '../data/products.json';
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   const isPreview = import.meta.env.PUBLIC_NOINDEX !== 'false';
   if (!site || isPreview) {
     return new Response('Sitemap is disabled for the preview / until SITE_URL is set.\n', { status: 404 });
   }
+  const guides = await getCollection('guides');
   const paths = [
     '/',
     '/keychains/',
@@ -15,6 +17,8 @@ export const GET: APIRoute = ({ site }) => {
     '/custom-keychains/',
     '/about/',
     '/request-a-quote/',
+    '/guides/',
+    ...guides.map((guide) => `/guides/${guide.data.slug}/`),
     ...products.map((product) => `/${product.category}/${product.slug}/`),
   ];
   const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;

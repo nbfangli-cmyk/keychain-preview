@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import products from '../../data/products.json';
 import categories from '../../data/categories.json';
+import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
   return categories.map((category) => ({
@@ -13,6 +14,10 @@ export function getStaticPaths() {
 
 const { category } = Astro.props;
 const items = products.filter((product) => product.category === category.slug);
+const allGuides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const categoryGuides = category.slug === 'keychains'
+  ? allGuides.filter((guide) => guide.data.clusterSlug === 'sourcing-supply')
+  : allGuides.filter((guide) => guide.data.clusterSlug === 'corporate-gifting');
 
 const filterDefs = [
   { id: 'all', label: 'All styles' },
@@ -79,6 +84,26 @@ const isKeychains = category.slug === 'keychains';
       <div class="product-grid">
         {items.map((product, index) => (
           <ProductCard product={product} groups={isKeychains ? groupsFor(product) : undefined} eager={index < 4} />
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-rule" aria-labelledby="category-guides-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Buyer guides</p>
+          <h2 id="category-guides-heading">{isKeychains ? 'Before you choose a style.' : 'Choose the gift before the product.'}</h2>
+        </div>
+        <p><a class="link-arrow" href="/guides/">All buyer guides <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div class="guide-grid">
+        {categoryGuides.slice(0, 3).map((guide) => (
+          <a class="guide-card" href={`/guides/${guide.data.slug}/`}>
+            <p class="eyebrow">{guide.data.readingMinutes} min read</p>
+            <h3>{guide.data.title}</h3>
+            <p>{guide.data.description}</p>
+            <span class="card-cta">Read guide <span aria-hidden="true">→</span></span>
+          </a>
         ))}
       </div>
     </section>

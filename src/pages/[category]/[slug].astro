@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import products from '../../data/products.json';
 import categories from '../../data/categories.json';
+import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
   return products.map((product) => ({
@@ -12,6 +13,16 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const guides = await getCollection('guides');
+let guideSlug = 'keychain-supplier-checklist';
+if (product.category !== 'keychains') {
+  guideSlug = 'employee-appreciation-gifts';
+} else if (product.tags.some((tag) => ['blank-custom', 'custom-engraving', 'laser-engraved', 'custom-code'].includes(tag))) {
+  guideSlug = 'keychain-materials-logo-methods';
+} else if (product.tags.some((tag) => ['tools', 'novelty-humor'].includes(tag))) {
+  guideSlug = 'trade-show-giveaways';
+}
+const guide = guides.find((item) => item.data.slug === guideSlug);
 const category = categories.find((item) => item.slug === product.category)!;
 const itemType: Record<string, string> = {
   keychains: 'Custom keychain',
@@ -198,6 +209,13 @@ const quoteUrl = `/request-a-quote/?style=${encodeURIComponent(product.title)}`;
         </aside>
       </div>
     </article>
+
+    {guide && (
+      <aside class="guide-callout">
+        <span class="eyebrow">Before you order</span>
+        <a class="link-arrow" href={`/guides/${guide.data.slug}/`}>{guide.data.title} <span aria-hidden="true">→</span></a>
+      </aside>
+    )}
   </div>
 
   <section class="related-band" aria-labelledby="related-heading">
