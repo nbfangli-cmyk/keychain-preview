@@ -64,7 +64,7 @@ Employees, clients and event attendees make a calculation about whether an item 
 
 Gifts are often meant to say something personal: "thank you", "you did this", "congratulations". A huge logo competes with that message. A small mark on the back, the edge or the packaging leaves room for the message to come from the giver.
 
-### Repeated, casual use may do more than one loud exposure
+### Casual use can leave an impression
 
 A controlled lab study by Kamleitner and Marckhgott found that even incidental use of branded merchandise — using a pen without thinking about the brand — improved consumers' reactions to an unfamiliar brand. The effect was not found for a familiar brand in the same setting.[^4] That does not mean a keychain is guaranteed to build a brand. It does support a simple principle: an object that stays in use can carry a brand without needing to shout.
 
