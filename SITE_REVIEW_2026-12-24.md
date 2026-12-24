@@ -197,3 +197,24 @@
 - 真实收件邮箱/表单后端；真实品牌、域名、营业执照主体、地址、隐私政策；
 - 产品规格、样品/图片授权、MOQ、交期、报价与条款；
 - 最终把 `PUBLIC_NOINDEX=false` 上线；以及真实数据驱动的标题/landing page 调整。
+
+## 同日后续 2：79 个非 hero 产品页已用原始资料补齐
+
+我把 `keychain_extract/products/*.json` 中保存的 1688 来源属性单独抽成
+`src/data/supplier_listing_notes.json`（生成脚本 `scripts/build_supplier_listing_notes.py`），
+并接到 79 个 non-hero 产品页：
+
+- 所有 99 个产品页现在都有 highlights（原来只有 20 个）。
+- 79 页新增 “From the supplier listing / More about this piece” 区块：
+  supplier-listed material、listed packaging、gift occasions、gift recipients、gift use tags。
+- “At a glance” 的 Material 改为来源标签；例如 `Titanium steel (钛钢)`，并注明合金成分待确认；
+  `Metal`（来源未注明合金）保持 “alloy not specified”。
+- 这些字段都明确标成 supplier-listed / 来源翻译，不是已确认规格；高亮中也带 source wording。
+- 产品主文（不含导航/页脚）中位英文词数从约 197 增加到约 334；min 256 / max 365。
+- 仍缺的：79 个里只有 5 个有明确尺寸属性、0 个有重量属性，工艺 1 个、加印 logo 4 个；
+  69/79 没有可提取的详情文字。尺寸/重量/合金/工艺/实际 MOQ 仍需报价或样品确认。
+- 页面仍有同一套 “What we can adapt” 模板与 79 个较短的流程说明；这轮补的是
+  source-grounded facts，不是把 79 个都写成 20 个 hero 的长篇品牌文案。
+
+验证：重新构建 124 页；`check_full_catalog` 28 组 + `check_guides` 40 组全部
+0 JS error / 0 坏图 / 0 页面横向溢出；视觉截图确认 source block 正常显示。

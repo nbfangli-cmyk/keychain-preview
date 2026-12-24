@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import products from '../../data/products.json';
 import categories from '../../data/categories.json';
+import listingNotes from '../../data/supplier_listing_notes.json';
 import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
@@ -15,6 +16,8 @@ export function getStaticPaths() {
 const { product } = Astro.props;
 const site = Astro.site ?? new URL('https://keychain-preview.pages.dev');
 const productUrl = new URL(`/${product.category}/${product.slug}/`, site).href;
+const listing = listingNotes[product.offer_id as keyof typeof listingNotes];
+const displayHighlights = product.highlights.length > 0 ? product.highlights : listing?.highlights ?? [];
 const guides = await getCollection('guides');
 let guideSlug = 'keychain-supplier-checklist';
 if (product.category !== 'keychains') {
@@ -110,9 +113,9 @@ const quoteUrl = `/request-a-quote/?style=${encodeURIComponent(product.title)}`;
           <h1>{product.title}</h1>
           <p class="lede">{product.summary}</p>
 
-          {product.highlights.length > 0 && (
+          {displayHighlights.length > 0 && (
             <ul class="highlight-list">
-              {product.highlights.map((highlight) => <li>{highlight}</li>)}
+              {displayHighlights.map((highlight) => <li>{highlight}</li>)}
             </ul>
           )}
 
@@ -138,7 +141,7 @@ const quoteUrl = `/request-a-quote/?style=${encodeURIComponent(product.title)}`;
               </div>
               <div class="spec-row">
                 <dt>Material</dt>
-                <dd>{product.material}. Exact alloy or leather composition is confirmed with your quotation.</dd>
+                <dd>{listing ? listing.materialNote : `${product.material}. Exact alloy or leather composition is confirmed with your quotation.`}</dd>
               </div>
               <div class="spec-row">
                 <dt>Finish / colour</dt>
@@ -168,6 +171,41 @@ const quoteUrl = `/request-a-quote/?style=${encodeURIComponent(product.title)}`;
               </div>
             )}
           </section>
+
+          {listing && (
+            <section class="detail-block" aria-labelledby="supplier-listing-heading">
+              <p class="eyebrow">From the supplier listing</p>
+              <h2 id="supplier-listing-heading">More about this piece.</h2>
+              <p>These notes come from the saved supplier listing. They are a starting point for your brief, not a final specification. Confirm the exact version, finish and options on your quotation and approved sample.</p>
+              <dl class="spec-list">
+                {listing.packaging.length > 0 && (
+                  <div class="spec-row">
+                    <dt>Listed packaging</dt>
+                    <dd>{listing.packaging.join(' · ')}</dd>
+                  </div>
+                )}
+                {listing.giftOccasions.length > 0 && (
+                  <div class="spec-row">
+                    <dt>Gift occasions</dt>
+                    <dd>{listing.giftOccasions.join(' · ')}</dd>
+                  </div>
+                )}
+                {listing.giftRelationships.length > 0 && (
+                  <div class="spec-row">
+                    <dt>Gift recipients</dt>
+                    <dd>{listing.giftRelationships.join(' · ')}</dd>
+                  </div>
+                )}
+                {listing.giftPurposes.length > 0 && (
+                  <div class="spec-row">
+                    <dt>Gift use tags</dt>
+                    <dd>{listing.giftPurposes.join(' · ')}</dd>
+                  </div>
+                )}
+              </dl>
+              <p class="form-note">Source fields are translated from the supplier's Chinese listing and kept separate from our confirmed specification.</p>
+            </section>
+          )}
 
           <section class="detail-block" aria-labelledby="custom-heading">
             <p class="eyebrow">Make it yours</p>
