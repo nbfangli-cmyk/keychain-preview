@@ -42,6 +42,7 @@ The catalogue now contains the whole approved **99-item scope**: 72 keychains, 1
 
 - The preview is intentionally **`noindex, nofollow`** and `robots.txt` disallows crawling.
 - The inquiry form is a working UI only; it is not connected to an inbox, so it does not send or store data.
+- The quote page has three low-friction start paths (logo/artwork, product reference, rough idea), explains the three next steps, marks optional fields and links to the buyer guides. `/custom-keychains/` is linked in the header as “How it works”.
 - Product copy is a working draft. Dimensions flagged in product JSON as reference notes still need supplier/sample confirmation.
 - Supplier catalogue photos are used for preview only. Confirm image usage rights before launch.
 - `src/data/image_audit_full.json` records the two-pass OCR check of all 493 main images. **83 images were excluded** (68 first-pass, including 8 from the original 20-product edit, + 15 new contrast-enhanced flags); 410 clean main images remain. The supplier images in `keychain_extract` are untouched.

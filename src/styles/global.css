@@ -1107,8 +1107,7 @@
   }
 
   .quote-intro {
-    position: sticky;
-    top: 7rem;
+    min-width: 0;
   }
 
   .quote-intro h1 {
@@ -2023,5 +2022,107 @@
   .guide-callout .link-arrow {
     font-family: var(--serif);
     font-size: clamp(1.2rem, 2vw, 1.45rem);
+  }
+}
+
+@layer components {
+  .hero-reassure {
+    max-width: 34rem;
+    margin-top: 1.2rem;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+
+  .quote-start {
+    margin-top: 1.6rem;
+  }
+
+  .quote-start-options {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.7rem;
+  }
+
+  .quote-start-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.8rem;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: border-color 160ms ease, background 160ms ease;
+  }
+
+  .quote-start-option:hover,
+  .quote-start-option[aria-current="true"] {
+    border-color: var(--accent);
+    background: #fff8ee;
+  }
+
+  .quote-start-arrow {
+    color: var(--accent);
+  }
+
+  .quote-start-browse {
+    margin-top: 0.8rem !important;
+    color: var(--muted) !important;
+    font-size: 0.76rem !important;
+  }
+
+  .quote-start-browse a {
+    color: var(--accent-dark);
+  }
+
+  .quote-next {
+    margin-top: 1.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .quote-next ol {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 0.7rem;
+  }
+
+  .quote-next li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.55rem;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .quote-next strong {
+    display: block;
+    color: var(--ink);
+    font-size: 0.82rem;
+  }
+
+  .quote-step-no {
+    color: var(--accent);
+    font-family: var(--serif);
+    font-style: italic;
+  }
+
+  .field-optional {
+    margin-left: 0.35rem;
+    color: var(--muted);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  .field-hint {
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.45;
   }
 }

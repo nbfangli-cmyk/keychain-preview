@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="Request a Quote | Custom Keychains & Metal Gifts"
-  description="Share your custom keychain brief: artwork, quantity, finish and packaging. We will come back with the practical next step and a quotation."
+  description="Share a rough custom keychain brief — a link, a logo, a sketch or an idea is enough. Tell us the occasion and what you have; we will ask for the rest."
 >
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -17,13 +17,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="quote-intro">
         <p class="eyebrow">Request a quote</p>
         <h1>Tell us what you want to make.</h1>
-        <p>A short brief is enough. Tell us the occasion, the quantity you have in mind and any details that are already decided. We will reply with the practical next step.</p>
-        <ul class="quote-checklist">
-          <li>A reference style or a link — optional</li>
-          <li>A logo, sketch or rough description</li>
-          <li>Approximate quantity and timing</li>
-          <li>Any packaging or gift-box requirement</li>
-        </ul>
+        <p>A rough idea is enough to begin. You do not need a finished specification, exact quantity or print-ready artwork. Tell us the occasion and what you have so far — we will ask for the rest.</p>
+        <div class="quote-start" aria-labelledby="quote-start-label">
+          <p class="eyebrow" id="quote-start-label">Start from what you have</p>
+          <div class="quote-start-options">
+            <a class="quote-start-option" data-start-option="artwork" href="/request-a-quote/?start=artwork#quote-form">
+              <span>I have a logo or artwork</span><span aria-hidden="true" class="quote-start-arrow">→</span>
+            </a>
+            <a class="quote-start-option" data-start-option="reference" href="/request-a-quote/?start=reference#quote-form">
+              <span>I have a product reference</span><span aria-hidden="true" class="quote-start-arrow">→</span>
+            </a>
+            <a class="quote-start-option" data-start-option="idea" href="/request-a-quote/?start=idea#quote-form">
+              <span>I only have a rough idea</span><span aria-hidden="true" class="quote-start-arrow">→</span>
+            </a>
+          </div>
+          <p class="quote-start-browse">Still looking? <a href="/keychains/">Browse the styles</a> first.</p>
+        </div>
+        <div class="quote-next" aria-label="What happens after you send a brief">
+          <p class="eyebrow">What happens next</p>
+          <ol>
+            <li><span class="quote-step-no">01</span><div><strong>You send what you have.</strong> A link, a logo, a sketch or a sentence.</div></li>
+            <li><span class="quote-step-no">02</span><div><strong>We ask the missing questions.</strong> We confirm the base, quantity, finish, artwork and packing.</div></li>
+            <li><span class="quote-step-no">03</span><div><strong>You get a written quote.</strong> A sample or order only follows if you choose to go ahead.</div></li>
+          </ol>
+        </div>
         <p class="form-note" style="margin-top: 1.5rem;">Preview note: this inquiry form is a working interface, but it is not connected to an inbox yet. Submitting it will not send a message.</p>
       </div>
 
@@ -38,15 +55,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <input id="email" name="email" type="email" autocomplete="email" required />
           </div>
           <div class="field">
-            <label for="company">Company / organisation</label>
+            <label for="company">Company / organisation <span class="field-optional">optional</span></label>
             <input id="company" name="company" type="text" autocomplete="organization" />
           </div>
           <div class="field">
-            <label for="country">Country / region</label>
+            <label for="country">Country / region <span class="field-optional">optional</span></label>
             <input id="country" name="country" type="text" autocomplete="country-name" />
           </div>
           <div class="field">
-            <label for="project-type">What are you making?</label>
+            <label for="project-type">What are you making? <span class="field-optional">optional</span></label>
             <select id="project-type" name="project-type">
               <option>Custom keychain</option>
               <option>Bookmark</option>
@@ -56,7 +73,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </select>
           </div>
           <div class="field">
-            <label for="quantity">Approximate quantity</label>
+            <label for="quantity">Approximate quantity <span class="field-optional">optional</span></label>
             <select id="quantity" name="quantity">
               <option value="">Not sure yet</option>
               <option>Under 100</option>
@@ -66,13 +83,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </select>
           </div>
           <div class="field field-full">
-            <label for="artwork">Artwork link or reference</label>
-            <input id="artwork" name="artwork" type="text" placeholder="A file link, product page or a description of the style you like" />
+            <label for="artwork">Artwork link or reference <span class="field-optional">optional</span></label>
+            <input id="artwork" name="artwork" type="text" placeholder="A file link, product page or a description of the style you like" aria-describedby="artwork-hint" />
+            <p class="field-hint" id="artwork-hint">A Drive or Dropbox link, product page or sketch is fine. No upload is needed at this stage.</p>
           </div>
           <input type="hidden" id="style" name="style" />
           <div class="field field-full">
             <label for="message">Tell us about the project *</label>
-            <textarea id="message" name="message" placeholder="Who is it for, what should it say, when do you need it?" required></textarea>
+            <textarea id="message" name="message" placeholder="Who is it for, what should it say, when do you need it?" aria-describedby="message-hint" required></textarea>
+            <p class="field-hint" id="message-hint">One or two sentences is enough. A rough quantity and date are useful even if you are not sure.</p>
           </div>
           <div class="field field-full">
             <label for="consent" style="display:flex; align-items:flex-start; gap:0.65rem; font-size:0.8rem; letter-spacing:0; text-transform:none; font-weight:500;">
@@ -101,6 +120,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   if (form && styleField && style) {
     styleField.value = style;
     if (messageField) messageField.value = `I'm interested in the style "${style}". `;
+  }
+  const startHints: Record<string, string> = {
+    artwork: 'I have a logo or artwork. The file or link is … and the piece is for …',
+    reference: 'I have a reference to share. The style or part I like is …',
+    idea: 'I have a rough idea. It is for … and I would like it to …',
+  };
+  const start = params.get('start');
+  if (start && startHints[start] && messageField) {
+    messageField.placeholder = startHints[start];
+    messageField.focus();
+    document.querySelectorAll<HTMLElement>('[data-start-option]').forEach((option) => {
+      if (option.dataset.startOption === start) option.setAttribute('aria-current', 'true');
+    });
   }
   form?.addEventListener('submit', (event) => {
     event.preventDefault();

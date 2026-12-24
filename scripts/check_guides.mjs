@@ -21,6 +21,7 @@ const pages = [
   ['home', ''],
   ['service', 'custom-keychains/'],
   ['keychains', 'keychains/'],
+  ['quote', 'request-a-quote/'],
 ];
 
 for (const width of [390, 1440]) {
