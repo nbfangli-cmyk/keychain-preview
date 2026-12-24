@@ -97,4 +97,4 @@ If the supplier proposes a method that does not suit the artwork, ask what will 
 4. What is the attachment made from, and is it rated for the weight of the piece?
 5. What quality checks will be done, and how will defects be reported?
 
-For the commercial side, see [what actually changes a custom keychain quote](/guides/custom-keychain-cost-moq/) and the [supplier checklist](/guides/keychain-supplier-checklist/). Browse the [current keychain range](/keychains/) or send your brief through the [quote request](/request-a-quote/).
+For the commercial side, see [what actually changes a custom keychain quote](/guides/custom-keychain-cost-moq/) and the [supplier checklist](/guides/keychain-supplier-checklist/). For the file and proofing step, read [keychain mockups and artwork files](/guides/keychain-mockup-artwork/). Browse the [current keychain range](/keychains/) or send your brief through the [quote request](/request-a-quote/).

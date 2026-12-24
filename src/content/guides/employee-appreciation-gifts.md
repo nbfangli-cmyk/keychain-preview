@@ -53,7 +53,7 @@ They are less useful as:
 - a prize for a performance that warrants real recognition or time off;
 - the only item in a programme where the recipient never carries keys.
 
-The best employee gift programme uses more than one product or gives a choice. Our collections include [keychains](/keychains/), [bookmarks](/bookmarks/), [metal cards](/metal-cards/) and [pocket coins and tokens](/coins/) for that reason.
+The best employee gift programme uses more than one product or gives a choice. Our collections include [keychains](/keychains/), [bookmarks](/bookmarks/), [metal cards](/metal-cards/) and [pocket coins and tokens](/coins/) for that reason. For the visual side of the same idea, read [company swag ideas without the giant logo](/guides/company-swag-ideas-without-big-logo/).
 
 ## Choose by moment, not by catalogue page
 

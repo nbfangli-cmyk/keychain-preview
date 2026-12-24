@@ -108,4 +108,6 @@ You do not need a detailed brief to start a conversation. You do need enough for
 
 We quote custom keychains per design rather than publishing a single price that would not hold for every finish and quantity. The [quote request](/request-a-quote/) is the place to send the awkward details.
 
+When the quote moves forward, use the [mockup and artwork checklist](/guides/keychain-mockup-artwork/) and the [keychain packaging guide](/guides/keychain-packaging/) to close those two gaps.
+
 Next, read [what actually changes a keychain quote](/guides/custom-keychain-cost-moq/) or see the [current keychain range](/keychains/) with a [blank round tag](/keychains/blank-round-metal-keychain/) and a practical [mini-tool keychain](/keychains/mini-tool-keychain-custom-engraving/) as examples of two different briefs.

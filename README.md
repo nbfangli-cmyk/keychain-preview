@@ -31,7 +31,7 @@ pnpm preview
 - `/metal-cards/` — 6 metal wallet cards
 - `/coins/` — 9 coins and pocket tokens
 - 99 product pages under `/<category>/<slug>/` with gallery, specs, related styles and quote CTA
-- `/guides/` — buyer guides hub plus five long-form guides: supplier checklist, cost and MOQ, materials and logo methods, employee appreciation gifts, and trade-show giveaways
+- `/guides/` — buyer guides hub plus ten long-form guides. Sourcing & supply: supplier checklist, cost and MOQ, materials and logo methods, packaging, starting a keychain brand, and mockups/artwork files. Corporate gifting: employee appreciation gifts, trade-show giveaways, company swag without a giant logo, and client appreciation gifts.
 - `/custom-keychains/` — service landing page with FAQ and FAQPage structured data
 - `/about/` and `/request-a-quote/`
 - 404, conditional robots and sitemap endpoints

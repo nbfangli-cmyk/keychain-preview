@@ -38,7 +38,7 @@ Proofing, setup and handling are incurred whether you order 100 or 500 pieces. S
 
 ### Hardware and packaging
 
-A split ring is not the only possible attachment. A swivel hook, clasp or clip may be offered, and each may change the cost and the way the piece is used. Packaging can range from a simple bag to a backing card, pouch or box; it also changes packing time and shipping weight.
+A split ring is not the only possible attachment. A swivel hook, clasp or clip may be offered, and each may change the cost and the way the piece is used. Packaging can range from a simple bag to a backing card, pouch or box; it also changes packing time and shipping weight. See our [keychain packaging guide](/guides/keychain-packaging/) for the trade-offs.
 
 ### Delivery and the costs around the unit
 
@@ -79,4 +79,4 @@ The same idea applies to a small order. A low per-unit price plus a large sample
 
 We do not publish one global MOQ or a single starting price because the usable minimum depends on the base style, finish and packing route. Send the brief through the [quote request](/request-a-quote/) and we will confirm what is feasible for that design, what is included, and where the uncertainty is.
 
-To get a feel for the range, compare a [blank round metal tag](/keychains/blank-round-metal-keychain/) with a [mini-tool keychain](/keychains/mini-tool-keychain-custom-engraving/) or an [epoxy domed dog tag](/keychains/epoxy-family-message-dog-tag-keychain/). They are different starting points for a quote and for the recipient.
+For the file and proofing step, read [keychain mockups and artwork files](/guides/keychain-mockup-artwork/). To get a feel for the range, compare a [blank round metal tag](/keychains/blank-round-metal-keychain/) with a [mini-tool keychain](/keychains/mini-tool-keychain-custom-engraving/) or an [epoxy domed dog tag](/keychains/epoxy-family-message-dog-tag-keychain/). They are different starting points for a quote and for the recipient.

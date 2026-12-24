@@ -69,6 +69,8 @@ Decorative pieces can still be right. The [guitar-pick keychain](/keychains/guit
 - Test the item yourself for a day. If it annoys you, it will annoy a recipient.
 - Keep one approved sample with the final spec so the delivered run can be checked against it.
 
+Our [keychain packaging guide](/guides/keychain-packaging/) compares simple bags, backing cards, pouches and boxes if you are deciding how the item should be handed over.
+
 ## What to measure
 
 You can count what left the booth, but that is only distribution. Better signs of value include people using the item at the show, a short follow-up code or link on the packaging, or a member of the sales team hearing about it later. None of these is a perfect measure of impressions. They are still more useful than assuming that a giveaway worked because the box was empty.
