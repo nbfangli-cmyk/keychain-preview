@@ -1,7 +1,8 @@
 ---
 slug: custom-keychain-cost-moq
 title: "Custom Keychain Cost & MOQ: What Actually Changes Your Quote"
-description: "A clear breakdown of the lines that shape a custom keychain quote, why similar-looking pieces have different prices, and how to compare MOQ without getting confused."
+seoTitle: "Custom Keychain Cost & MOQ: What Changes Your Quote"
+description: "A clear breakdown of what shapes a custom keychain quote, why similar-looking pieces differ in price, and how to compare MOQ without getting confused."
 cluster: "Sourcing & supply"
 clusterSlug: "sourcing-supply"
 order: 2

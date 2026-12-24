@@ -3,10 +3,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import products from '../data/products.json';
 
 const image = products[0].images[0];
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+    { '@type': 'ListItem', position: 2, name: 'About', item: '/about/' },
+  ],
+};
 ---
 <BaseLayout
   title="About the Service | Custom Keychains & Metal Gifts"
   description="A custom keychain and metal-gift service for brands, retailers and gift campaigns. One point of contact from brief and sampling through production and packing."
+  jsonLd={breadcrumbLd}
 >
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -30,8 +39,8 @@ const image = products[0].images[0];
         <p><a class="btn" href="/request-a-quote/">Talk to us about a brief</a></p>
       </div>
       <figure class="about-figure">
-        <img src={image.src} alt="A custom keychain from the preview range" width={image.width} height={image.height} loading="lazy" />
-        <figcaption>A reference style from the preview catalogue. Final photography and finished-piece details are confirmed on approval.</figcaption>
+        <img src={image.src} alt="A custom keychain from the current range" width={image.width} height={image.height} loading="lazy" />
+        <figcaption>A reference style from the current range. Final photography and finished-piece details are confirmed on approval.</figcaption>
       </figure>
     </div>
 

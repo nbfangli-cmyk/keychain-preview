@@ -1,6 +1,7 @@
 ---
 slug: keychain-mockup-artwork
 title: "Keychain Mockups & Artwork Files: What Your Supplier Needs From You"
+seoTitle: "Keychain Mockups & Artwork: What to Send a Supplier"
 description: "What a useful keychain mockup shows, which artwork files make production easier, and a proof checklist to run before saying yes to a sample."
 cluster: "Sourcing & supply"
 clusterSlug: "sourcing-supply"

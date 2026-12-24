@@ -1,7 +1,8 @@
 ---
 slug: the-quiet-logo
 title: "The Quiet Logo: What the Evidence Says About Branding Gifts People Keep"
-description: "A research brief on brand prominence, status signals and the trade-off between being remembered and being carried — with practical logo-placement decisions for gift buyers."
+seoTitle: "The Quiet Logo: What the Evidence Says About Branding"
+description: "A research brief on brand prominence and the trade-off between being remembered and being carried — with practical logo-placement decisions for gift buyers."
 topic: "Brand psychology"
 order: 2
 published: "2026-12-24"
@@ -110,6 +111,8 @@ A small pilot among 10–20 people can tell you more than an internal debate abo
 - Surveys measure attitudes; they do not establish which logo treatment causes more sales or more years of use.
 
 The safe conclusion is practical: use a clear mark, place it where it belongs, and don't let the logo replace the design. The evidence is stronger for "the product has to be worth carrying" than for "tiny logos always win".
+
+For a concrete comparison, look at the plain surface of a [blank square metal keychain](/keychains/blank-square-metal-keychain-25-30mm/) beside a [heart-shaped medical-alert keychain](/keychains/heart-medical-id-keychain/). A specific job gives a brand mark a context to sit beside; a decorative object has to earn its place on design alone.
 
 ## References
 

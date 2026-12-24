@@ -1,7 +1,8 @@
 ---
 slug: trade-show-giveaways-what-the-evidence-says
 title: "Trade-Show Giveaways: What the Evidence Says — and What to Measure"
-description: "A buyer's research brief on event giveaways: what recipients keep, why quality and relevance matter, why 'impressions' make a weak budget case, and a practical measurement plan."
+seoTitle: "Trade-Show Giveaways: What the Evidence Says"
+description: "What event giveaways can and cannot prove: retention, quality, relevance and a practical plan for counting qualified conversations."
 topic: "Event and promotion research"
 order: 4
 published: "2026-12-24"
@@ -150,6 +151,8 @@ If you can, compare two item designs or two quantities at comparable shows. Chan
 - The event category matters. A consumer expo, a trade fair for buyers in one industry and an internal sales conference have different audiences and different definitions of a qualified lead.
 
 The research supports a simple brief: choose something useful, make it well enough to survive, allow the recipient to want it, and measure the next business step. It does not support the belief that a giveaway by itself produces a pipeline.
+
+For a compact giveaway sample, compare a plain [blank square metal keychain](/keychains/blank-square-metal-keychain-25-30mm/) with a [bottle-opener keychain](/keychains/bottle-opener-keychain-for-dad/). Both are small enough for a bag; the second has a function a visitor can understand in one sentence. That is a hypothesis to test, not a guarantee of a qualified lead.
 
 ## References
 

@@ -1,7 +1,7 @@
 ---
 slug: company-swag-ideas-without-big-logo
 title: "Company Swag Ideas Without the Giant Logo"
-description: "How to choose company swag that feels like a gift rather than an advert — quiet branding, useful objects and examples across keychains, bookmarks, cards and coins."
+description: "How to choose company swag that feels like a gift, not an advert — quiet branding, useful objects and examples across keychains, bookmarks, cards and coins."
 cluster: "Corporate gifting"
 clusterSlug: "corporate-gifting"
 order: 9

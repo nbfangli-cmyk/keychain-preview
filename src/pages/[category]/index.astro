@@ -53,7 +53,7 @@ const isKeychains = category.slug === 'keychains';
 ---
 <BaseLayout
   title={`${category.name} — Custom Keychains & Metal Gifts`}
-  description={`${category.description} ${items.length} styles in the current English preview.`}
+  description={`${category.description} ${items.length} styles in the current range.`}
   jsonLd={breadcrumbs}
 >
   <div class="container">
@@ -81,6 +81,7 @@ const isKeychains = category.slug === 'keychains';
     )}
 
     <section aria-label={`${category.name} catalogue`} id="catalogue">
+      <h2 class="sr-only">{category.name} catalogue</h2>
       <div class="product-grid">
         {items.map((product, index) => (
           <ProductCard product={product} groups={isKeychains ? groupsFor(product) : undefined} eager={index < 4} />
@@ -112,7 +113,7 @@ const isKeychains = category.slug === 'keychains';
       <div>
         <p class="eyebrow">Your own idea</p>
         <h2>Don't see the exact piece you imagined?</h2>
-        <p>These are the styles in our preview range. Tell us the shape, wording, finish or quantity you have in mind — we will tell you what is feasible and how it is quoted.</p>
+        <p>These are the styles in our current range. Tell us the shape, wording, finish or quantity you have in mind — we will tell you what is feasible and how it is quoted.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-primary" href="/request-a-quote/">Request a quote <span class="btn-arrow" aria-hidden="true">↗</span></a>

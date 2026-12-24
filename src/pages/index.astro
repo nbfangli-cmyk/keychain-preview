@@ -11,17 +11,20 @@ const counts = Object.fromEntries(categories.map((category) => [category.slug, p
 const totalCount = products.length;
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 const reports = await getCollection('reports');
+const siteUrl = Astro.site ?? new URL('https://keychain-preview.pages.dev');
 
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Custom Keychains & Metal Gifts',
   description: 'A custom keychain and metal-gift service for brands, retailers and gift campaigns.',
+  url: siteUrl.href,
+  logo: new URL('/favicon.svg', siteUrl).href,
 };
 ---
 <BaseLayout
   title="Custom Keychains & Metal Gifts — Made to Your Brief"
-  description="A custom keychain and metal-gift service for brands, retailers and gift campaigns. Share your idea, logo or artwork and we help take it from sample to packed order."
+  description="A custom keychain and metal-gift service for brands, retailers and gift campaigns. Share an idea, logo or sketch; we help take it from sample to packed order."
   jsonLd={organization}
 >
   <section class="hero">

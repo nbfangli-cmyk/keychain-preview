@@ -1,7 +1,7 @@
 ---
 slug: keychain-materials-logo-methods
 title: "Custom Keychain Materials & Logo Methods: A Buyer's Guide"
-description: "Compare the common materials and logo methods for custom keychains: laser engraving, UV print, epoxy, enamel and raised metal — and the questions to ask on a sample."
+description: "Compare common materials and logo methods for custom keychains: laser engraving, UV print, epoxy, enamel and raised metal — and what to ask on a sample."
 cluster: "Sourcing & supply"
 clusterSlug: "sourcing-supply"
 order: 3

@@ -175,3 +175,25 @@
 - 性能（本地 Chrome，1440px，首屏资源）：home ~455 KB / 7 requests / 0 个外部 JS 包；keychains 首屏 ~1.44 MB；mini-tool 产品页 ~622 KB。
 - 自动 QA 40 组（20 个页面 × 390/1440）：0 console error、0 broken image、0 页面横向溢出、0 TOC 缺锚点。
 - axe-core：7 个代表页面都有 color-contrast 违规；除此之外未报其他自动 WCAG A/AA 违规。
+
+---
+
+## 同日后续：已修复（2026-12-24）
+
+在不动虚假信息、不接通未确认邮箱的前提下，已落地：
+
+- Header 的 “Preview build” 条和 Footer 的 “not indexed / working title” 仅在 preview 环境显示；preview 字样从 About、分类页 meta、产品侧栏和报价页文案中移除。production-mode 测试中预览标签为 0。
+- 全站 title 压到 60 字符以内（0 个超长），meta description 压到 160 字符以内（0 个超长）；guides/reports 用 `seoTitle` 做短标题，正文 H1 不变。
+- 所有 124 页都有 OG/Twitter 图；默认图是新生成的 `public/og-default.png`。guides/reports 的 `og:type` 为 article；新加了 favicon。
+- Product JSON-LD 增加 absolute image、url、sku、brand；Organization 增加 url、logo；About、Quote、Custom work 补 BreadcrumbList。
+- `--muted` 改为 `#5b675d`，`--accent` 改为 `#a84626`；axe-core 重测这 7 个代表页面现在 **0 violations**。
+- 增加 `.sr-only` 工具：修复 Markdown 脚注生成隐藏标题在无样式时可能可见的问题；四个分类页补上隐藏的 H2，标题跳跃页面从 4 个降到 0 个。
+- 移动菜单按钮的 aria-label 会随 open/close 更新。
+- 4 篇研究报告加回了 8 个产品示例链接；guides/research 的编辑产品链接覆盖从 13 个增加到 20 个不同的产品（仍有约 79 个产品没有编辑链接）。
+- 本轮用 SITE_URL 重新构建：产品 og:image 已是绝对 URL，约 41 KB OG 默认图已生成。
+
+仍无法先做、需要你提供或确认：
+
+- 真实收件邮箱/表单后端；真实品牌、域名、营业执照主体、地址、隐私政策；
+- 产品规格、样品/图片授权、MOQ、交期、报价与条款；
+- 最终把 `PUBLIC_NOINDEX=false` 上线；以及真实数据驱动的标题/landing page 调整。

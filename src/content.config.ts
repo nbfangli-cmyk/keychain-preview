@@ -6,6 +6,7 @@ const guides = defineCollection({
   schema: z.object({
     slug: z.string(),
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     cluster: z.string(),
     clusterSlug: z.string(),
@@ -21,6 +22,7 @@ const reports = defineCollection({
   schema: z.object({
     slug: z.string(),
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     topic: z.string(),
     order: z.number(),

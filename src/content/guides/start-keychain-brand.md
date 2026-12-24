@@ -1,7 +1,8 @@
 ---
 slug: start-keychain-brand
 title: "How to Start a Keychain Brand: Sourcing, Samples and a First Order"
-description: "A practical sourcing checklist for artists and small brands: choosing a first keychain format, approving a sample, understanding true costs and avoiding an oversized first order."
+seoTitle: "How to Start a Keychain Brand: Sourcing and Samples"
+description: "A sourcing checklist for artists and small brands: choose a first keychain format, approve a sample, understand true costs and avoid an oversized first order."
 cluster: "Sourcing & supply"
 clusterSlug: "sourcing-supply"
 order: 7

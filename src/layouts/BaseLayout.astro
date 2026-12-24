@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   image?: string;
+  type?: 'website' | 'article';
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description = 'A custom keychain and metal-gift service for brands, retailers and gift campaigns. Share your idea, logo or artwork and we help take it from sample to packed order.',
   jsonLd,
   image,
+  type = 'website',
 } = Astro.props;
 
 const isPreview = import.meta.env.PUBLIC_NOINDEX !== 'false';
@@ -24,11 +26,9 @@ const currentPath = Astro.url.pathname.startsWith(base)
   ? Astro.url.pathname
   : `${base}${Astro.url.pathname.replace(/^\/+/, '')}`;
 const canonical = site && !isPreview ? new URL(currentPath, site).href : null;
-const socialImage = image
-  ? site
-    ? new URL(`${base}${image.replace(/^\/+/, '')}`, site).href
-    : image
-  : undefined;
+const socialImage = site
+  ? new URL(`${base}${(image ?? '/og-default.png').replace(/^\/+/, '')}`, site).href
+  : (image ?? '/og-default.png');
 const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
@@ -37,16 +37,21 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f2eee4" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
     <meta name="description" content={description} />
     {isPreview && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:locale" content="en_US" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Custom Keychains & Metal Gifts" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {socialImage && <meta property="og:image" content={socialImage} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
     {jsonLdItems.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}

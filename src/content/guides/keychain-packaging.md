@@ -1,6 +1,7 @@
 ---
 slug: keychain-packaging
 title: "Keychain Packaging Ideas for Corporate Gifts, Retail and Events"
+seoTitle: "Keychain Packaging: Ideas for Gifts, Retail and Events"
 description: "When a keychain needs a bag, backing card, pouch or box — and how to judge the option on protection, presentation, cost and packing."
 cluster: "Sourcing & supply"
 clusterSlug: "sourcing-supply"

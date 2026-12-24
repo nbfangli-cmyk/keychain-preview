@@ -1,6 +1,7 @@
 ---
 slug: keychain-supplier-checklist
 title: "Keychain Supplier Checklist: 15 Questions to Ask Before You Pay a Deposit"
+seoTitle: "Keychain Supplier Checklist: 15 Questions to Ask"
 description: "Fifteen practical questions to ask a custom keychain supplier before you commit — covering specification, proofs, samples, total cost, MOQ, QC and delivery."
 cluster: "Sourcing & supply"
 clusterSlug: "sourcing-supply"

@@ -1,7 +1,7 @@
 ---
 slug: employee-appreciation-gifts
 title: "Employee Appreciation Gifts That Don’t Feel Like Logo Swag"
-description: "A practical framework for employee appreciation gifts people might keep: usefulness, small branding, personal choice and knowing when a keychain is not the answer."
+description: "A practical framework for employee appreciation gifts people keep: usefulness, small branding, personal choice and knowing when a keychain is not the answer."
 cluster: "Corporate gifting"
 clusterSlug: "corporate-gifting"
 order: 4

@@ -1,7 +1,8 @@
 ---
 slug: recognition-is-not-a-substitute-for-pay
 title: "Recognition Is Not a Substitute for Pay: The Psychology of Employee Gifts"
-description: "What research says about gratitude, recognition and fairness at work — and how to choose an employee gift that supports a real recognition habit rather than replacing one."
+seoTitle: "Recognition Is Not a Substitute for Pay: Employee Gifts"
+description: "What research says about gratitude, recognition and fairness at work — and how an employee gift can support recognition, not replace pay."
 topic: "Workplace psychology"
 order: 3
 published: "2026-12-24"
@@ -115,6 +116,8 @@ If the gift is a small part of a larger recognition habit, satisfaction is a bon
 - Gallup's retention findings are correlational. People who receive high-quality recognition may already be in healthier teams with better managers and fairer pay.
 
 The practical conclusion is deliberately modest: **use a gift to carry a specific, timely and fair message — and do not confuse the gift with the message.** If the business does not have a habit of acknowledging work, a product purchase is not a quick substitute for building one.
+
+If a small object is the right carrier for the message, the setting matters: a [nurse appreciation keychain](/keychains/nurse-appreciation-keychain/) and a [teacher gift keychain](/keychains/a-great-teacher-keychain/) speak to different roles and occasions. Neither is a substitute for recognition itself.
 
 ## References
 

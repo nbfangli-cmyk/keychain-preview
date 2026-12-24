@@ -49,11 +49,11 @@
     --paper-soft: #e9e2d4;
     --ink: #193029;
     --ink-soft: #42544c;
-    --muted: #6f7a70;
+    --muted: #5b675d;
     --white: #fffdf8;
     --line: rgba(25, 48, 41, 0.16);
     --line-strong: rgba(25, 48, 41, 0.3);
-    --accent: #b34f2d;
+    --accent: #a84626;
     --accent-dark: #8d3b21;
     --gold: #c59a54;
     --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
@@ -2142,5 +2142,19 @@
 @media (max-width: 760px) {
   .report-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }

@@ -13,6 +13,8 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const site = Astro.site ?? new URL('https://keychain-preview.pages.dev');
+const productUrl = new URL(`/${product.category}/${product.slug}/`, site).href;
 const guides = await getCollection('guides');
 let guideSlug = 'keychain-supplier-checklist';
 if (product.category !== 'keychains') {
@@ -55,13 +57,16 @@ const productLd = {
   name: product.title,
   description: product.summary,
   category: category.name,
-  image: product.images.map((image) => image.src),
+  image: product.images.map((image) => new URL(image.src, site).href),
+  url: productUrl,
+  sku: product.offer_id,
+  brand: { '@type': 'Brand', name: 'Custom Keychains & Metal Gifts' },
   material: product.material,
 };
 
 const quoteUrl = `/request-a-quote/?style=${encodeURIComponent(product.title)}`;
 ---
-<BaseLayout title={`${product.title} | Custom Keychains & Metal Gifts`} description={product.seo_description} image={product.images[0].src} jsonLd={[breadcrumbLd, productLd]}>
+<BaseLayout title={product.title} description={product.seo_description} image={product.images[0].src} jsonLd={[breadcrumbLd, productLd]}>
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>
@@ -205,7 +210,7 @@ const quoteUrl = `/request-a-quote/?style=${encodeURIComponent(product.title)}`;
             <li><span>03</span> Approve the sample</li>
             <li><span>04</span> Production and packing</li>
           </ol>
-          <p class="side-small">Sending a brief is a conversation, not an order. Supplier reference images are used in this preview; final photography, finish and packaging are confirmed against your approved sample.</p>
+          <p class="side-small">Sending a brief is a conversation, not an order. Reference images are used in this catalogue; final photography, finish and packaging are confirmed against your approved sample.</p>
         </aside>
       </div>
     </article>

@@ -39,7 +39,7 @@ const articleLd = {
   publisher: { '@type': 'Organization', name: 'Custom Keychains & Metal Gifts' },
 };
 ---
-<BaseLayout title={`${report.data.title} | Research report`} description={report.data.description} jsonLd={[breadcrumbLd, articleLd]}>
+<BaseLayout title={report.data.seoTitle ?? report.data.title} description={report.data.description} type="article" jsonLd={[breadcrumbLd, articleLd]}>
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <ol>

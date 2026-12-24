@@ -1,5 +1,6 @@
 ---
 const path = Astro.url.pathname;
+const isPreview = import.meta.env.PUBLIC_NOINDEX !== 'false';
 const links = [
   { href: '/keychains/', label: 'Keychains' },
   { href: '/bookmarks/', label: 'Bookmarks' },
@@ -10,11 +11,13 @@ const links = [
 ];
 const isActive = (href: string) => path === href || path.startsWith(href);
 ---
-<div class="preview-strip">
-  <span>Preview build</span>
-  <span>English edition</span>
-  <span>99 styles · keychains · bookmarks · cards · coins</span>
-</div>
+{isPreview && (
+  <div class="preview-strip">
+    <span>Preview build</span>
+    <span>English edition</span>
+    <span>99 styles · keychains · bookmarks · cards · coins</span>
+  </div>
+)}
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="/" aria-label="Custom Keychains and Metal Gifts — home">
@@ -43,10 +46,12 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     toggle.addEventListener('click', () => {
       const isOpen = menu.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
       menu.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
     }));
   }
 </script>

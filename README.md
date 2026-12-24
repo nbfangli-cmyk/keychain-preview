@@ -42,6 +42,7 @@ The catalogue now contains the whole approved **99-item scope**: 72 keychains, 1
 ## Preview behaviour
 
 - The preview is intentionally **`noindex, nofollow`** and `robots.txt` disallows crawling.
+- The preview-strip/header label and footer preview note are environment-gated and disappear when `PUBLIC_NOINDEX=false`. Preview wording has also been removed from category metadata, About, the quote page and product side copy.
 - The inquiry form is a working UI only; it is not connected to an inbox, so it does not send or store data.
 - The quote page has three low-friction start paths (logo/artwork, product reference, rough idea), explains the three next steps, marks optional fields and links to the buyer guides. `/custom-keychains/` is linked in the header as “How it works”.
 - Product copy is a working draft. Dimensions flagged in product JSON as reference notes still need supplier/sample confirmation.
@@ -68,6 +69,7 @@ The sitemap endpoint enables itself when both `PUBLIC_NOINDEX=false` and `SITE_U
 - `src/data/replacement_images/` — clean replacements/cleaned variants used where no unflagged main images remained
 - `src/content/guides/*.md` — the guide articles (Astro content collection via `src/content.config.ts`); internal links point to the service page, categories, product pages and sibling guides
 - `src/content/reports/*.md` — research reports (Astro content collection `reports`); each cites public research and separates peer-reviewed evidence from industry/vendor surveys
+- `public/og-default.png` — 1200×630 default social-share card used by pages without a product image; `public/favicon.svg` is the site icon
 - `..\keychain_extract\` — full 119-item extracted dataset, approved-scope files, OCR and review packs
 - `..\keychain_extract\review\final_scope.json` — approved 99-item scope
 - `..\keychain_extract\review\site_taxonomy_draft.md` — category and facet direction

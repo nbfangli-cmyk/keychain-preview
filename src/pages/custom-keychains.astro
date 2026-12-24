@@ -50,11 +50,19 @@ const faqLd = {
     acceptedAnswer: { '@type': 'Answer', text: item.a },
   })),
 };
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+    { '@type': 'ListItem', position: 2, name: 'How custom work works', item: '/custom-keychains/' },
+  ],
+};
 ---
 <BaseLayout
-  title="Custom Keychains, Made to Your Brief | Custom Keychains & Metal Gifts"
-  description="Custom keychains for brands, retailers and gift campaigns. Bring a logo, message or reference — we help with artwork, sampling, finish, packaging and production follow-up."
-  jsonLd={faqLd}
+  title="Custom Keychains, Made to Your Brief"
+  description="Custom keychains for brands, retailers and gift campaigns. Bring a logo, message or reference — we help with artwork, sampling, finish and production follow-up."
+  jsonLd={[breadcrumbLd, faqLd]}
 >
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb">

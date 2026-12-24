@@ -1,7 +1,8 @@
 ---
 slug: the-gift-that-gets-kept
 title: "The Gift That Gets Kept: What the Evidence Says About Promotional Gifts"
-description: "A research brief on why some branded gifts earn a place in daily life and others are discarded — using 2026 consumer data, the deadweight-loss debate and the psychology of fit."
+seoTitle: "The Gift That Gets Kept: What the Evidence Says"
+description: "Why some branded gifts earn a place in daily life and others are discarded — 2026 consumer data, the deadweight-loss debate and the psychology of fit."
 topic: "Gift psychology"
 order: 1
 published: "2026-12-24"
@@ -97,6 +98,8 @@ If you are choosing a gift or giveaway for a team, a client or an event:
 The evidence leaves room for generosity and surprise. It does not leave room for guessing what people will keep.
 
 *For a practical buying checklist, see our [employee appreciation guide](/guides/employee-appreciation-gifts/) and [trade-show giveaway guide](/guides/trade-show-giveaways/). The [quiet-logo research brief](/research/the-quiet-logo/) goes deeper into the branding evidence.*
+
+For a concrete starting point, compare a plain [blank metal tag keychain](/keychains/blank-metal-tag-keychain/), which leaves room for a name or short message, with a [custom music code keychain](/keychains/custom-music-code-keychain/) that carries a more specific personal detail. The useful question is not which looks more impressive in a photo, but which one fits the recipient's actual keys.
 
 ## References
 
