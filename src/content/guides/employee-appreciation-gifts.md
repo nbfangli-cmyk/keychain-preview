@@ -94,4 +94,6 @@ Our [supplier checklist](/guides/keychain-supplier-checklist/) shows what to con
 
 You cannot guarantee that any object will be kept, but you can improve the odds: make it useful, keep the branding quiet, give a choice when it matters and make the handover personal. A simple, well-made piece with a thoughtful line on it usually does more than a larger item with a louder logo.
 
+For the evidence behind these recommendations, read our research brief [Recognition Is Not a Substitute for Pay](/research/recognition-is-not-a-substitute-for-pay/) and the wider review of [why gifts get kept](/research/the-gift-that-gets-kept/).
+
 Tell us the headcount, budget and moment through the [quote request](/request-a-quote/) or read about the wider [custom keychain service](/custom-keychains/).

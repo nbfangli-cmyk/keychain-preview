@@ -77,4 +77,6 @@ You can count what left the booth, but that is only distribution. Better signs o
 
 ## Next step
 
+For the retention data and a one-event measurement plan, read [Trade-Show Giveaways: What the Evidence Says](/research/trade-show-giveaways-what-the-evidence-says/).
+
 If you have an event date, start with the date and the audience rather than the catalogue. Our [custom keychain service](/custom-keychains/) can help turn the brief into a short list of sampleable options, and our [supplier checklist](/guides/keychain-supplier-checklist/) lists the timing and quality questions to settle before paying a deposit. You can also browse the [keychain range](/keychains/) or [send the event brief](/request-a-quote/).

@@ -2126,3 +2126,21 @@
     line-height: 1.45;
   }
 }
+
+@layer components {
+  .report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .guide-prose {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 760px) {
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+}

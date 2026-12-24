@@ -10,6 +10,7 @@ const collage = [products[2], products[0], products[6]];
 const counts = Object.fromEntries(categories.map((category) => [category.slug, products.filter((product) => product.category === category.slug).length]));
 const totalCount = products.length;
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const reports = await getCollection('reports');
 
 const organization = {
   '@context': 'https://schema.org',
@@ -152,8 +153,9 @@ const organization = {
           </a>
         ))}
       </div>
-      <div style="margin-top: 2rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem;">
         <a class="btn" href="/guides/">All {guides.length} buyer guides <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="/research/">{reports.length} research reports <span class="btn-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

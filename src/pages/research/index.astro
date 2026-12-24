@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const reports = (await getCollection('reports')).sort((a, b) => a.data.order - b.data.order);
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+    { '@type': 'ListItem', position: 2, name: 'Research reports', item: '/research/' },
+  ],
+};
+---
+<BaseLayout
+  title="Gift, Promotional Product and Buyer Psychology Research | Custom Keychains & Metal Gifts"
+  description="Evidence reviews for buyers of custom gifts: why recipients keep promotional products, how brand prominence works, what recognition does at work, and how to measure a trade-show giveaway."
+  jsonLd={breadcrumbLd}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Research reports</li>
+      </ol>
+    </nav>
+    <header class="page-head">
+      <p class="eyebrow">Research reports</p>
+      <h1>What makes a gift worth keeping?</h1>
+      <p>Four evidence reviews for buyers of custom gifts and promotional products: usefulness and retention, quiet branding, employee recognition and the measurement of event giveaways. We separate peer-reviewed research from industry surveys and state what the data cannot tell you.</p>
+    </header>
+  </div>
+
+  <div class="container">
+    <section class="section" aria-label="Research reports">
+      <div class="report-grid">
+        {reports.map((report) => (
+          <a class="guide-card" href={`/research/${report.data.slug}/`}>
+            <p class="eyebrow">{report.data.topic} · {report.data.readingMinutes} min read</p>
+            <h2>{report.data.title}</h2>
+            <p>{report.data.description}</p>
+            <span class="card-cta">Read the report <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-rule" aria-labelledby="evidence-method-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How to read the evidence</p>
+          <h2 id="evidence-method-heading">We separate studies from opinions.</h2>
+        </div>
+        <p>Every report ends with its sources and a short “evidence limits” section. Where a claim rests on a trade-association or vendor survey, we say so.</p>
+      </div>
+      <div class="editorial-grid">
+        <article class="editorial-item">
+          <span class="editorial-number">01</span>
+          <h3>Peer-reviewed research</h3>
+          <p>Controlled experiments and field studies help explain mechanisms such as gratitude, ownership or brand signalling. They rarely test our exact products or a specific buyer's event.</p>
+        </article>
+        <article class="editorial-item">
+          <span class="editorial-number">02</span>
+          <h3>Industry and vendor surveys</h3>
+          <p>PPAI's consumer studies and event surveys give current numbers about what recipients say they keep or value. They are useful, but they are not independent proof that a giveaway causes a sale.</p>
+        </article>
+        <article class="editorial-item">
+          <span class="editorial-number">03</span>
+          <h3>Buyer judgement</h3>
+          <p>Our recommendations are inferences from that evidence plus practical sourcing experience. They are starting hypotheses to test with samples and your own customers, not guarantees.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="cta-band" style="margin-top: clamp(1rem, 3vw, 3rem); margin-bottom: clamp(3rem, 6vw, 5rem);">
+      <div>
+        <p class="eyebrow">Put the research to use</p>
+        <h2>Start with the buyer's problem, not the product.</h2>
+        <p>Tell us who the piece is for, how many people are involved and when you need it. We will confirm the missing details before we quote.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/request-a-quote/">Request a quote <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href="/guides/">Buyer guides</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

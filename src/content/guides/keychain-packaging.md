@@ -97,3 +97,5 @@ For a gift programme, our [employee appreciation guide](/guides/employee-appreci
 ## Packaging cannot rescue the wrong product
 
 A box cannot turn a weak keychain into a good gift. If the artwork is hard to read, the ring feels unreliable or the finish scratches, fix those first. Packaging is at its best when it protects a good object, makes the handover feel considered and does not become the main thing the recipient remembers.
+
+For the consumer research on usefulness, quality and gift retention, see [The Gift That Gets Kept](/research/the-gift-that-gets-kept/).

@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const reports = await getCollection('reports');
+  return reports.map((report) => ({
+    params: { slug: report.data.slug },
+    props: { report },
+  }));
+}
+
+const { report } = Astro.props;
+const reports = (await getCollection('reports')).sort((a, b) => a.data.order - b.data.order);
+const { Content, headings } = await render(report);
+const toc = headings.filter((heading) => heading.depth === 2);
+const related = reports.filter((item) => item.data.slug !== report.data.slug).slice(0, 2);
+const url = `/research/${report.data.slug}/`;
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+    { '@type': 'ListItem', position: 2, name: 'Research reports', item: '/research/' },
+    { '@type': 'ListItem', position: 3, name: report.data.title, item: url },
+  ],
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: report.data.title,
+  description: report.data.description,
+  datePublished: report.data.published,
+  dateModified: report.data.updated,
+  articleSection: report.data.topic,
+  inLanguage: 'en',
+  mainEntityOfPage: url,
+  author: { '@type': 'Organization', name: 'Custom Keychains & Metal Gifts' },
+  publisher: { '@type': 'Organization', name: 'Custom Keychains & Metal Gifts' },
+};
+---
+<BaseLayout title={`${report.data.title} | Research report`} description={report.data.description} jsonLd={[breadcrumbLd, articleLd]}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/research/">Research reports</a></li>
+        <li aria-current="page">{report.data.topic}</li>
+      </ol>
+    </nav>
+
+    <header class="page-head guide-head">
+      <p class="eyebrow">Research report · {report.data.topic}</p>
+      <h1>{report.data.title}</h1>
+      <p class="lede">{report.data.description}</p>
+      <p class="guide-meta-line">Evidence review · Published {report.data.published} · Updated {report.data.updated} · {report.data.readingMinutes} min read</p>
+    </header>
+
+    <div class="guide-layout">
+      <article class="prose guide-prose">
+        <Content />
+      </article>
+      <aside class="guide-side">
+        {toc.length > 0 && (
+          <nav class="guide-toc" aria-label="On this page">
+            <p class="eyebrow">On this page</p>
+            <ol>
+              {toc.map((heading) => (
+                <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div class="guide-side-card">
+          <p class="eyebrow">Have a brief?</p>
+          <p>Tell us who the piece is for, how many, and when you need it. We will confirm the next useful step.</p>
+          <a class="link-arrow" href="/request-a-quote/">Request a quote <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="guide-side-links"><a class="link-arrow" href="/guides/">Practical buyer guides <span aria-hidden="true">→</span></a></p>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="section section-rule" aria-labelledby="related-research-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">More evidence</p>
+            <h2 id="related-research-heading">More research reports.</h2>
+          </div>
+          <p><a class="link-arrow" href="/research/">All research reports <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="report-grid">
+          {related.map((item) => (
+            <a class="guide-card" href={`/research/${item.data.slug}/`}>
+              <p class="eyebrow">{item.data.topic} · {item.data.readingMinutes} min read</p>
+              <h3>{item.data.title}</h3>
+              <p>{item.data.description}</p>
+              <span class="card-cta">Read the report <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="cta-band" style="margin-bottom: clamp(3rem, 6vw, 5rem);">
+      <div>
+        <p class="eyebrow">One practical next step</p>
+        <h2>Turn the evidence into a sensible order.</h2>
+        <p>Send a rough brief or a reference. We will tell you what else is needed to quote the piece properly.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/request-a-quote/">Request a quote <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href="/guides/">Read buyer guides</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

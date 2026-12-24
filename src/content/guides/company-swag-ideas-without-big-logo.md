@@ -86,4 +86,6 @@ Give the supplier:
 
 Ask for the proof at actual size and ask what the mark looks like on the real material, not just on a white screen. If your logo is a complex illustration, ask whether a simplified mark is available for small surfaces.
 
+The evidence behind quiet branding — and where a louder mark can still make sense — is in our research brief [The Quiet Logo](/research/the-quiet-logo/).
+
 If you are starting from a blank page, [browse the collections](/keychains/) or [send the brief](/request-a-quote/). A smaller run of a well-chosen object is often a better place to begin than a large order of something nobody asked for.

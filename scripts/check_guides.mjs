@@ -18,6 +18,11 @@ const pages = [
   ['mockup', 'guides/keychain-mockup-artwork/'],
   ['company-swag', 'guides/company-swag-ideas-without-big-logo/'],
   ['client-gifts', 'guides/client-appreciation-gifts/'],
+  ['research-hub', 'research/'],
+  ['research-kept', 'research/the-gift-that-gets-kept/'],
+  ['research-quiet', 'research/the-quiet-logo/'],
+  ['research-recognition', 'research/recognition-is-not-a-substitute-for-pay/'],
+  ['research-trade-show', 'research/trade-show-giveaways-what-the-evidence-says/'],
   ['home', ''],
   ['service', 'custom-keychains/'],
   ['keychains', 'keychains/'],
@@ -53,6 +58,9 @@ for (const width of [390, 1440]) {
     console.log(JSON.stringify({ width, name, ...m, errors: errors.splice(0) }));
     if (width === 1440 && ['guides-hub', 'supplier', 'employee'].includes(name)) {
       await page.screenshot({ path: `C:/Users/young/Downloads/keychain_site/.shots/guides-${name}-${width}.png` });
+    }
+    if (width === 1440 && ['research-hub', 'research-kept'].includes(name)) {
+      await page.screenshot({ path: `C:/Users/young/Downloads/keychain_site/.shots/research-${name}-${width}.png` });
     }
     if (width === 390 && ['supplier', 'guides-hub'].includes(name)) {
       await page.screenshot({ path: `C:/Users/young/Downloads/keychain_site/.shots/guides-${name}-${width}.png` });

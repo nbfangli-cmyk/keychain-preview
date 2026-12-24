@@ -16,4 +16,18 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { guides };
+const reports = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/reports' }),
+  schema: z.object({
+    slug: z.string(),
+    title: z.string(),
+    description: z.string(),
+    topic: z.string(),
+    order: z.number(),
+    published: z.string(),
+    updated: z.string(),
+    readingMinutes: z.number(),
+  }),
+});
+
+export const collections = { guides, reports };

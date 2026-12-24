@@ -8,6 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
     return new Response('Sitemap is disabled for the preview / until SITE_URL is set.\n', { status: 404 });
   }
   const guides = await getCollection('guides');
+  const reports = await getCollection('reports');
   const paths = [
     '/',
     '/keychains/',
@@ -19,6 +20,8 @@ export const GET: APIRoute = async ({ site }) => {
     '/request-a-quote/',
     '/guides/',
     ...guides.map((guide) => `/guides/${guide.data.slug}/`),
+    '/research/',
+    ...reports.map((report) => `/research/${report.data.slug}/`),
     ...products.map((product) => `/${product.category}/${product.slug}/`),
   ];
   const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
