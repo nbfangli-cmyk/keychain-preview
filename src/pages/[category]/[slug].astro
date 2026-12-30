@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-const site = Astro.site ?? new URL('https://keychain-preview.pages.dev');
+const site = Astro.site ?? new URL('https://markedkeychains.com');
 const productUrl = new URL(`/${product.category}/${product.slug}/`, site).href;
 const listing = listingNotes[product.offer_id as keyof typeof listingNotes];
 const displayHighlights = product.highlights.length > 0 ? product.highlights : listing?.highlights ?? [];
@@ -63,7 +63,7 @@ const productLd = {
   image: product.images.map((image) => new URL(image.src, site).href),
   url: productUrl,
   sku: product.offer_id,
-  brand: { '@type': 'Brand', name: 'Custom Keychains & Metal Gifts' },
+  brand: { '@type': 'Brand', name: 'Marked Keychains' },
   material: product.material,
 };
 

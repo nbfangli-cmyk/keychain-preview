@@ -18,6 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/custom-keychains/',
     '/about/',
     '/request-a-quote/',
+    '/privacy/',
     '/guides/',
     ...guides.map((guide) => `/guides/${guide.data.slug}/`),
     '/research/',

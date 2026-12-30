@@ -5,11 +5,11 @@ const isPreview = import.meta.env.PUBLIC_NOINDEX !== 'false';
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="Custom Keychains and Metal Gifts — home">
-          <span class="brand-mark" aria-hidden="true">K</span>
+        <a class="brand" href="/" aria-label="Marked Keychains — home">
+          <span class="brand-mark" aria-hidden="true">M</span>
           <span class="brand-copy">
-            <strong>Custom Keychains</strong>
-            <small>&amp; metal gifts</small>
+            <strong>Marked</strong>
+            <small>keychains &amp; metal gifts</small>
           </span>
         </a>
         <p>A custom keychain and metal-gift service for brands, retailers and gift campaigns. Share the idea; we help with the details that turn it into a finished piece.</p>
@@ -37,11 +37,14 @@ const isPreview = import.meta.env.PUBLIC_NOINDEX !== 'false';
         <ul>
           <li><a href="/about/">About us</a></li>
           <li><a href="/custom-keychains/#faq-heading">Custom-work FAQ</a></li>
+          <li><a href="mailto:info@markedkeychains.com">info@markedkeychains.com</a></li>
+          <li><a href="/privacy/">Privacy &amp; cookies</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Custom Keychains &amp; Metal Gifts</span>
+      <span>© 2026 Marked Keychains</span>
+      {!isPreview && <button class="footer-link-btn" type="button" data-consent-open>Cookie settings</button>}
       {isPreview && <span>Preview build — not indexed. Product copy and specifications are being validated.</span>}
     </div>
   </div>

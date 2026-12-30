@@ -11,7 +11,7 @@ const breadcrumbLd = {
 };
 ---
 <BaseLayout
-  title="Request a Quote | Custom Keychains & Metal Gifts"
+  title="Request a Quote | Marked Keychains"
   description="Share a rough custom keychain brief — a link, a logo, a sketch or an idea is enough. Tell us the occasion and what you have; we will ask for the rest."
   jsonLd={breadcrumbLd}
 >
@@ -51,10 +51,10 @@ const breadcrumbLd = {
             <li><span class="quote-step-no">03</span><div><strong>You get a written quote.</strong> A sample or order only follows if you choose to go ahead.</div></li>
           </ol>
         </div>
-        <p class="form-note" style="margin-top: 1.5rem;">Form note: this inquiry form is a working interface, but it is not connected to an inbox yet. Submitting it will not send a message.</p>
+        <p class="form-note" style="margin-top: 1.5rem;">Prefer email? Write directly to <a href="mailto:info@markedkeychains.com">info@markedkeychains.com</a>. The form below opens your own email app with the brief ready to send.</p>
       </div>
 
-      <form class="quote-form" id="quote-form" novalidate>
+      <form class="quote-form" id="quote-form" action="mailto:info@markedkeychains.com" method="post" enctype="text/plain" data-contact-email="info@markedkeychains.com" novalidate>
         <div class="form-grid">
           <div class="field">
             <label for="name">Your name *</label>
@@ -111,8 +111,8 @@ const breadcrumbLd = {
           </div>
         </div>
         <div class="form-footer">
-          <p class="form-note">Fields marked * are required. This form is not connected yet and does not send or store your entries.</p>
-          <button class="btn btn-primary" type="submit">Prepare inquiry <span class="btn-arrow" aria-hidden="true">↗</span></button>
+          <p class="form-note">Fields marked * are required. Submitting opens your email app; nothing is sent until you press Send there. We use your details only to reply to this enquiry — see our <a href="/privacy/">privacy notice</a>.</p>
+          <button class="btn btn-primary" type="submit">Prepare inquiry email <span class="btn-arrow" aria-hidden="true">↗</span></button>
         </div>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
@@ -148,7 +148,25 @@ const breadcrumbLd = {
     event.preventDefault();
     if (!form.reportValidity()) return;
     if (status) {
-      status.textContent = 'This form is not connected to an inbox yet, so nothing was sent.';
+      const contact = form.dataset.contactEmail || 'info@markedkeychains.com';
+      const values = new FormData(form);
+      const project = (values.get('project-type') || '').toString();
+      const subject = `Quote request — ${project || 'custom metal gifts'}`;
+      const body = [
+        `Name: ${values.get('name') || ''}`,
+        `Email: ${values.get('email') || ''}`,
+        `Company: ${values.get('company') || ''}`,
+        `Country / region: ${values.get('country') || ''}`,
+        `Product type: ${project}`,
+        `Approximate quantity: ${values.get('quantity') || 'Not sure yet'}`,
+        `Style reference: ${values.get('style') || '—'}`,
+        `Artwork link or reference: ${values.get('artwork') || '—'}`,
+        '',
+        'Project notes:',
+        `${values.get('message') || ''}`,
+      ].join('\r\n');
+      status.textContent = `Opening your email app with this brief addressed to ${contact}. Nothing has been sent yet. If your email app does not open, email ${contact} directly.`;
+      window.location.href = `mailto:${contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   });
 </script>

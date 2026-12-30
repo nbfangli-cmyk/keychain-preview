@@ -218,3 +218,16 @@
 
 验证：重新构建 124 页；`check_full_catalog` 28 组 + `check_guides` 40 组全部
 0 JS error / 0 坏图 / 0 页面横向溢出；视觉截图确认 source block 正常显示。
+
+## 上线记录：2026-12-30
+
+用户购买了 `markedkeychains.com`，并提供 GA4 `G-8N7W8SYGHD` 与 Clarity `100z0qhsy3s`。
+
+- 网站品牌改为 **Marked Keychains**（页头/页脚短字标 “Marked”，title、Organization、Article、Product brand、版权、favicon、OG 图全部更新）；`SITE_URL=https://markedkeychains.com`。
+- Cloudflare Pages 项目 `keychain-preview` 已挂载 `markedkeychains.com` 和 `www.markedkeychains.com`，两条记录均为 proxied CNAME → `keychain-preview.pages.dev`。Pages 两个域名状态 active；`functions/_middleware.js` 将 www 301 到 apex（需本次部署确认）。
+- 站点可用邮箱是 `info@markedkeychains.com`：Cloudflare Email Routing 中已有启用中的 literal 规则，转发到已验证的操作者 Gmail；页面页脚、Organization schema、询价页和隐私页已加入该真实邮箱。
+- 询价表单从 “submit nothing” 改为**生成 `mailto:` 草稿**并打开访客自己的邮件客户端，页面明确要求访客在邮件应用中按 Send。没有服务端提交/存储/回执。旧 check_interactions 通过。
+- 新增 `/privacy/`，包含联系方式、邮件数据、可选 GA4/Clarity、服务商、权利和最后更新日期；内容为基本说明，不是律师审阅版，也未写法定实体名称/地址。
+- 新增 `src/components/AnalyticsConsent.astro`：production build 显示 Cookie 同意条；默认不加载 GA4/Clarity（0 外部请求），Allowed 后才加载两个脚本，Denied 后不加载；选择写入 `localStorage`；页脚 “Cookie settings” 可重新打开。已用 Puppeteer 验证三种状态。
+- 2026-12-30 生产构建：**125 页**，sitemap **124 URL**（新增 `/privacy/`）；全部 title ≤60、description ≤160；canonical/OG 为 `https://markedkeychains.com/`；无 noindex；robots 为 Allow。`check_full_catalog` 28 组、`check_guides` 40 组、`check_interactions` 均 0 JS error / 0 坏图 / 0 横向溢出。
+- 仍未补齐：法定实体名/地址、隐私律师审阅、供应商规格/图片授权。站点已可被索引，但这几项仍是风险。

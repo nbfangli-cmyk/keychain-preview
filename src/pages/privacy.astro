@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+    { '@type': 'ListItem', position: 2, name: 'Privacy & cookies', item: '/privacy/' },
+  ],
+};
+---
+<BaseLayout
+  title="Privacy & Cookies | Marked Keychains"
+  description="How Marked Keychains handles enquiry details and optional Google Analytics 4 and Microsoft Clarity data."
+  jsonLd={breadcrumbLd}
+>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Privacy &amp; cookies</li>
+      </ol>
+    </nav>
+    <header class="page-head">
+      <p class="eyebrow">Privacy &amp; cookies</p>
+      <h1>What this site collects — and what it leaves alone.</h1>
+      <p>This notice explains how information is handled on markedkeychains.com. It does not cover third-party websites we link to.</p>
+    </header>
+
+    <div class="about-copy" style="max-width: 76ch; padding-bottom: 4rem;">
+      <p class="eyebrow">Contact</p>
+      <h2>Who is responsible</h2>
+      <p>Marked Keychains is the trading name used by this website. For privacy questions or requests, email <a href="mailto:info@markedkeychains.com">info@markedkeychains.com</a>.</p>
+
+      <h2>Messages you send</h2>
+      <p>If you email us or use the inquiry form, your own email app opens a draft addressed to info@markedkeychains.com. We receive only what you choose to send — for example your name, email address, company, country, project details and any artwork link. We use those details to answer your enquiry and manage related correspondence. We do not sell them. We keep correspondence only as long as needed for that purpose and ordinary business records.</p>
+
+      <h2>Analytics and cookies</h2>
+      <p>Google Analytics 4 and Microsoft Clarity are configured on this site but are <strong>not loaded unless you choose “Allow analytics”</strong>. If you decline, those scripts are not requested and they do not set their analytics cookies through this site. The site remembers your choice in your browser’s local storage; that is used to respect your decision, not to track you.</p>
+      <p>If you allow analytics, Google Analytics 4 and Microsoft Clarity may set cookies or similar identifiers and receive information such as the pages you view, the site you arrived from, approximate location, device and browser details, clicks, scrolling and other interactions with page content. Google and Microsoft process that information for analytics on our behalf. You can change your choice at any time using <strong>Cookie settings</strong> in the footer, or clear this site’s data in your browser.</p>
+
+      <h2>Service providers and transfers</h2>
+      <p>This site is hosted by Cloudflare, which also provides domain-name and email services. Email may be handled by your own email provider and by Cloudflare’s email routing service. Google and Microsoft receive analytics data only if you allow analytics. These providers may process information outside your country; their own privacy terms apply.</p>
+
+      <h2>Your choices and rights</h2>
+      <p>Depending on where you live, you may have the right to ask for access to, correction of, or deletion of your personal information, or to object to or restrict certain processing. You may withdraw analytics consent at any time. To make a request, email <a href="mailto:info@markedkeychains.com">info@markedkeychains.com</a>; we may need to verify your identity first. You may also have the right to complain to your local data protection authority.</p>
+
+      <p><small>Last updated: 30 December 2026. We will update this notice here if the way the site handles information changes.</small></p>
+    </div>
+  </div>
+</BaseLayout>

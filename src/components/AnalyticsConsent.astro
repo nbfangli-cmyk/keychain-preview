@@ -1,0 +1,78 @@
+---
+const isPreview = import.meta.env.PUBLIC_NOINDEX !== 'false';
+const gaId = import.meta.env.PUBLIC_GA4_ID ?? 'G-8N7W8SYGHD';
+const clarityId = import.meta.env.PUBLIC_CLARITY_ID ?? '100z0qhsy3s';
+const analyticsEnabled = !isPreview && Boolean(gaId) && Boolean(clarityId);
+---
+{analyticsEnabled && (
+  <aside class="consent-banner" id="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
+    <div class="consent-inner">
+      <div>
+        <p class="consent-title" id="analytics-consent-title">Analytics cookies</p>
+        <p class="consent-copy">
+          With your permission, we use Google Analytics 4 and Microsoft Clarity to understand which pages are useful and how people find us. They open only if you choose “Allow analytics”. <a href="/privacy/">Read the privacy notice</a>.
+        </p>
+      </div>
+      <div class="consent-actions">
+        <button class="btn btn-primary" type="button" data-consent="granted">Allow analytics</button>
+        <button class="btn btn-light" type="button" data-consent="denied">Essential only</button>
+      </div>
+    </div>
+  </aside>
+  <script is:inline define:vars={{ gaId, clarityId }}>
+    (() => {
+      const key = 'marked-keychains-analytics-consent';
+      const banner = document.getElementById('analytics-consent');
+      if (!banner) return;
+
+      let stored = null;
+      try { stored = window.localStorage.getItem(key); } catch {}
+
+      const loadAnalytics = () => {
+        if (window.__markedAnalyticsLoaded) return;
+        window.__markedAnalyticsLoaded = true;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+        document.head.appendChild(gaScript);
+
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      };
+
+      const showBanner = () => { banner.hidden = false; };
+      if (stored === 'granted') loadAnalytics();
+      else if (stored !== 'denied') showBanner();
+
+      banner.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-consent]');
+        if (!button) return;
+        const choice = button.getAttribute('data-consent');
+        if (choice !== 'granted' && choice !== 'denied') return;
+        try { window.localStorage.setItem(key, choice); } catch {}
+        window.location.reload();
+      });
+
+      document.querySelectorAll('[data-consent-open]').forEach((button) => {
+        button.addEventListener('click', () => {
+          showBanner();
+          banner.querySelector('[data-consent="granted"]')?.focus();
+        });
+      });
+    })();
+  </script>
+)}
