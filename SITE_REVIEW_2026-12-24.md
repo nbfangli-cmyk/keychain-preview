@@ -224,7 +224,7 @@
 用户购买了 `markedkeychains.com`，并提供 GA4 `G-8N7W8SYGHD` 与 Clarity `100z0qhsy3s`。
 
 - 网站品牌改为 **Marked Keychains**（页头/页脚短字标 “Marked”，title、Organization、Article、Product brand、版权、favicon、OG 图全部更新）；`SITE_URL=https://markedkeychains.com`。
-- Cloudflare Pages 项目 `keychain-preview` 已挂载 `markedkeychains.com` 和 `www.markedkeychains.com`，两条记录均为 proxied CNAME → `keychain-preview.pages.dev`。Pages 两个域名状态 active；`functions/_middleware.js` 将 www 301 到 apex（需本次部署确认）。
+- Cloudflare Pages 项目 `keychain-preview` 已挂载 `markedkeychains.com` 和 `www.markedkeychains.com`，两条记录均为 proxied CNAME → `keychain-preview.pages.dev`。Pages 两个域名状态 active；`functions/_middleware.js` 将 www 301 到 apex，同时把旧的 `keychain-preview.pages.dev` 及其部署子域 301 到 `markedkeychains.com`，避免 indexable duplicate host。
 - 站点可用邮箱是 `info@markedkeychains.com`：Cloudflare Email Routing 中已有启用中的 literal 规则，转发到已验证的操作者 Gmail；页面页脚、Organization schema、询价页和隐私页已加入该真实邮箱。
 - 询价表单从 “submit nothing” 改为**生成 `mailto:` 草稿**并打开访客自己的邮件客户端，页面明确要求访客在邮件应用中按 Send。没有服务端提交/存储/回执。旧 check_interactions 通过。
 - 新增 `/privacy/`，包含联系方式、邮件数据、可选 GA4/Clarity、服务商、权利和最后更新日期；内容为基本说明，不是律师审阅版，也未写法定实体名称/地址。

@@ -4,7 +4,7 @@ An Astro static site for a custom keychain and metal-gift **service provider** (
 
 Production site: <https://markedkeychains.com/> — Cloudflare Pages project `keychain-preview`, with apex and `www` attached; `www` is redirected to the apex.
 
-Preview deployment: <https://keychain-preview.pages.dev/> — preview builds stay `noindex` and do not load analytics.
+Preview deployment: <https://keychain-preview.pages.dev/> — preview builds stay `noindex` and do not load analytics. After the production launch, the Pages middleware redirects this legacy hostname to <https://markedkeychains.com/>.
 
 Source backup: <https://github.com/nbfangli-cmyk/keychain-preview>
 
@@ -43,7 +43,7 @@ The catalogue now contains the whole approved **99-item scope**: 72 keychains, 1
 
 ## Production behaviour
 
-- A production build uses `PUBLIC_NOINDEX=false`. The noindex meta, preview strip, footer preview note and preview wording are then omitted; canonical links, `robots.txt` Allow and the sitemap are enabled. Builds without `PUBLIC_NOINDEX=false` stay preview-only.
+- A production build uses `PUBLIC_NOINDEX=false`. The noindex meta, preview strip, footer preview note and preview wording are then omitted; canonical links, `robots.txt` Allow and the sitemap are enabled. Builds without `PUBLIC_NOINDEX=false` stay preview-only. `functions/_middleware.js` redirects both `www.markedkeychains.com` and the legacy `keychain-preview.pages.dev` hosts to the apex.
 - The site email is **info@markedkeychains.com** (Cloudflare Email Routing forwards it to the verified operator inbox). The quote form builds a `mailto:` draft in the visitor's own email client; it does not submit to a server or store entries. The visitor must press Send in their email app. This is labelled on the form. There is no server-side spam protection or receipt confirmation.
 - Analytics are provided by the operator: GA4 `G-8N7W8SYGHD` and Microsoft Clarity `100z0qhsy3s` (defaults in `src/components/AnalyticsConsent.astro`; can be overridden by `PUBLIC_GA4_ID` / `PUBLIC_CLARITY_ID` at build). Both scripts load **only after explicit “Allow analytics”**; no analytics request is made before a choice. “Essential only” stores a denial in local storage. A footer “Cookie settings” button reopens the choice. Production builds show the consent banner; preview builds do not include it. `functions/_middleware.js` 301s `www` to the apex.
 - The quote page has three low-friction start paths (logo/artwork, product reference, rough idea), explains the three next steps, marks optional fields and links to the buyer guides. `/custom-keychains/` is linked in the header as “How it works”.

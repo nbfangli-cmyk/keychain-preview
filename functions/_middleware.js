@@ -1,7 +1,11 @@
 export async function onRequest(context) {
   const url = new URL(context.request.url);
 
-  if (url.hostname === 'www.markedkeychains.com') {
+  const legacyPagesHost =
+    url.hostname === 'keychain-preview.pages.dev' ||
+    url.hostname.endsWith('.keychain-preview.pages.dev');
+
+  if (url.hostname === 'www.markedkeychains.com' || legacyPagesHost) {
     url.hostname = 'markedkeychains.com';
     return Response.redirect(url.toString(), 301);
   }
