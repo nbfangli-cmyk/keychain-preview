@@ -246,3 +246,15 @@
   robots.txt 已加 `Sitemap: https://markedkeychains.com/sitemap.xml`。
 - 上线验证：首页 meta 存在；key 文件 200 且内容正确；sitemap 124 条全部带 lastmod；
   `robots.txt` 返回 Sitemap 行。commit `21af0e2`；wrangler Pages deploy 已完成。
+
+## 2026-12-30：Pinterest 12 张 pilot 已提交
+
+- 用户说“可以传图了”后，将 12 张 1000×1500 PNG 复制到
+  `public/pinterest/pilot-2026-12/`，已部署；12 个图片 URL 全部 200、`image/png`、字节匹配。
+- 用 Pinterest Business → Settings → Import content → Bulk create Pins，按 Board 分成 4 个 CSV，
+  每个 3 行，分别选择对应 “Save Pins to” 后上传。四次 Pinterest 都显示:
+  **Upload successful — Pins are being created (usually takes about 2 hours)**.
+- 上传后立即刷新 Board 仍是 0 Pins（在 Pinterest 说明的处理时间内）。没有重复重传或手工再发。
+  下一步是等处理完成后检查 12 个 Pin 的图片、标题、目标链接、归属 Board，再补 alt text（CSV 没有 alt 列）。
+- 上传回执及备注：`research/pinterest_pilot_2026-12-30/pilot12/UPLOAD_RECEIPT_2026-12-30.md`。
+- commit `7e40d52` 已推送。
