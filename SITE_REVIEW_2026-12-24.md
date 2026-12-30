@@ -231,3 +231,18 @@
 - 新增 `src/components/AnalyticsConsent.astro`：production build 显示 Cookie 同意条；默认不加载 GA4/Clarity（0 外部请求），Allowed 后才加载两个脚本，Denied 后不加载；选择写入 `localStorage`；页脚 “Cookie settings” 可重新打开。已用 Puppeteer 验证三种状态。
 - 2026-12-30 生产构建：**125 页**，sitemap **124 URL**（新增 `/privacy/`）；全部 title ≤60、description ≤160；canonical/OG 为 `https://markedkeychains.com/`；无 noindex；robots 为 Allow。`check_full_catalog` 28 组、`check_guides` 40 组、`check_interactions` 均 0 JS error / 0 坏图 / 0 横向溢出。
 - 仍未补齐：法定实体名/地址、隐私律师审阅、供应商规格/图片授权。站点已可被索引，但这几项仍是风险。
+
+## 2026-12-30 傍晚：Pinterest 验证 / IndexNow / sitemap lastmod
+
+- 在 Pinterest 账号 `markedkeychains` 的 Settings → Link to Pinterest → Claim your website 中，
+  用 HTML meta tag 完成 `markedkeychains.com` 认领。Pinterest 显示 **Connected / Website claimed**。
+- `BaseLayout.astro` head 加入 `<meta name="p:domain_verify" content="a5ebfd67bac9b2f74247501e32b15de2">`。
+- IndexNow key：`550e5e97b6e24283a3a7e9eacdfb48e5`，公开 key 文件
+  `public/550e5e97b6e24283a3a7e9eacdfb48e5.txt` 已上线（Content-Type text/plain）。
+- 新增 `scripts/indexnow_submit.py`：读取 `dist/sitemap.xml`，先检查 key 文件与 host，
+  再 POST `https://api.indexnow.org/indexnow`。首次提交 **HTTP 202，124 URLs**（提交后本地记录在
+  `.shots/indexnow-submit-2026-12-30.txt`）。
+- sitemap 的 124 个 `<url>` 全部加入 `<lastmod>2026-12-30</lastmod>`（当前实现使用构建日期 UTC）；
+  robots.txt 已加 `Sitemap: https://markedkeychains.com/sitemap.xml`。
+- 上线验证：首页 meta 存在；key 文件 200 且内容正确；sitemap 124 条全部带 lastmod；
+  `robots.txt` 返回 Sitemap 行。commit `21af0e2`；wrangler Pages deploy 已完成。
